@@ -53,7 +53,7 @@ Sabbir reviewed v1 (`screenshots/desktop-01-home-v1-review.png`) and confirmed t
 | No signal when a jar was full | Tapping a fifth ingredient did nothing, silently | The tray says "Jar is at 4 ingredients" and greys out the rest |
 | Moving between jars meant hunting for the next empty slot | Slow over 12 jars | **Next empty jar →** button; Copy to next and Fill empty jars like this stay |
 | The preset chips scrolled sideways, hiding three of the five (visible in the v1 screenshot) | Hidden choices go unused | The chips wrap, so all five are visible |
-| Honey could go into a 50g dry cup (F11) | Liquid honey in a cup of dry nuts makes a sticky mess, and the live copy already says honey is separate | Honey is **glass jar only** in this prototype. **Client to confirm** |
+| Honey could go into a 50g dry cup (F11) | Liquid honey in a cup of dry nuts makes a sticky mess, and the live copy already says honey is separate | Honey is **glass jar only**. Decided by Sabbir, 2026-12-01 |
 | The slot drawing was a generic jar | It did not match the real product | Slots are drawn as clear cups with a lid line, and the glass jar has a gold lid, matching the reference photos |
 
 **Kept on purpose:** the paper, forest and clay palette, Playfair Display with DM Sans, the product photography, and the friendly tone. The brand was the strongest part of the old site.
