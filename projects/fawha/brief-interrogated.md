@@ -1,55 +1,123 @@
 ---
-created: 2026-07-31
-type: reference
-status: template
-tags: [template, brief, interrogation]
+created: 2026-12-01
+type: brief
+status: draft
+tags: [fawha, design-brief, single-source-of-truth]
 ---
 
-# Interrogated brief: <client name>
+# Design brief: Fawha redesign
 
-**What this file is for:** the questions the brief does not answer, and your answers to the ones only you can answer.
+**What this file is for:** the single source of truth for the Fawha redesign. Every later step (IA, tokens, screens, critique, case study) cites it.
 
-**Why Claude needs it:** this becomes the brief you actually design from. The client's original stays as the record of what they asked for.
+**Built from:** `requirements-handshake.md` (confirmed constraints and carried assumptions), `context.md`, `engagement.md`, and `before/site-analysis.md`. Lines that rest on an assumption carry its number (A1 to A5) from the handshake.
 
-<!--
-Run /design-brief over every version of the brief you have, together in one
-session. Not one at a time; the contradictions only appear when both are in view.
+---
 
-Then pick the three questions ONLY YOU can answer. Not the ones with lookup
-answers. The ones where two readings are both defensible and someone has to choose.
--->
+## 1. Project context
 
-## The three questions, and my answers
+Fawha sells nuts, seeds, dates, dried fruit and honey by the gram out of Dhaka, about 257 orders a week, and most of those orders include a custom mix. The live site already looks premium. The business underneath it leaks in four places:
 
-<!-- Every answer carries an honest label: confident / guess / do not know.
-     A guess labelled confident is the one failure mode that matters here.
-     At least one of your three should not be "confident". -->
+- **Delivery fee.** Shipping is a flat ৳80 against a real cost of ৳60 inside Dhaka and ৳120 outside, and on a small mix it is more than half the order.
+- **Failed orders.** 7% of orders fail at the door or come back, all of them on COD.
+- **Hidden product.** The 12-jar box, the product's most giftable format, never appears on the site.
+- **No repeat path.** Nothing helps a buyer reorder a mix they already built.
 
-**1.**
-My answer:
-Confidence:
+Why now: the client is adding every Bangladeshi payment method, buyer accounts and an admin panel. All three touch every screen, so the storefront gets rebuilt on one design system at the same time, rather than patched three times.
 
-**2.**
-My answer:
-Confidence:
+## 2. Target user
 
-**3.**
-My answer:
-Confidence:
+**Primary: Nusrat, an office worker in Dhaka** (composite, built from the client's buyer list and A3).
 
-## The contradiction I am taking a side on
+- She sees a Fawha reel on Instagram at lunch, taps through and lands in the in-app browser on a mid-range Android.
+- She wants a 12-jar box: some jars of plain almonds and cashews for her desk, a couple of mixed jars for her parents.
+- She cares about knowing the full price, delivery included, before she commits, and about the shop being real (a phone number that rings, real photos, a delivery date).
+- She pays cash at the door, because she has never bought from Fawha before.
+- She does not care about the brand story, a newsletter, or creating an account before she has received anything.
+- If the first box is good, she wants to reorder the same box next month in two taps.
 
-<!-- Every brief has at least one place where it argues with itself. Name it, pick a side, say what the other side loses. Do not resolve it by averaging. -->
+**Secondary: the Fawha packer** (admin panel). On a desktop in the packing room, they need today's jars as a weigh-and-fill list (ingredient, grams, which jar of which box) and a way to mark an order packed. They do not need charts.
 
+## 3. Emotional tone and design direction
 
-## What the brief still does not tell me
+- **At the builder: playful control.** Every gram she adds moves the jar, the price and the delivery bar at the same moment, so the choice feels like hers and never like a form.
+- **At checkout and payment: calm certainty.** She knows the total, the delivery day and what happens if bKash fails, before she taps. No surprises after the bag.
 
-<!-- The gap you will watch for as the work continues. -->
+**Reference:** Sweetgreen's custom-bowl builder. It prices every ingredient live as you add it, and it lets you save and reorder a bowl you built. That is the feeling of control and the repeat path Fawha's builder is missing.
 
+**Direction:** evolve the existing brand (paper, forest, clay, Playfair Display with DM Sans), do not replace it. Remove the decorative glyphs. Bring in real product photography of the jar and the box. Fix the colours that fail contrast (moss and clay on paper, see `tokens.md`).
 
-## The bar
+## 4. Functional requirements
 
-`projects/edubridge/brief-v3-interrogated.example.md` is a filled version.
+**Storefront (responsive web, 360px floor, 1440px desktop)**
 
-<!-- DELETE THE SCAFFOLDING once your answers are written.
-     Claude reads this file on every task in this folder. -->
+1. **Show** the 12-jar box and the big jar as the two ways to buy, on the home page and at the start of Build Your Mix.
+2. **Let** the buyer fill each of the 12 jars with either one ingredient or a mix, jar by jar, with a running total for the box.
+3. **Keep** the jar preview, total weight, price and delivery progress visible in a sticky bar while she adds grams on a phone.
+4. **Offer** pack-size shortcuts (for example 100g, 250g, 500g) next to the gram stepper on product pages.
+5. **Enforce** the client-set minimum and maximum order, and explain each limit at the moment it bites, with the amount still needed.
+6. **Show** delivery by zone (Dhaka ৳60, outside Dhaka ৳120) and the free-delivery threshold as a progress bar from the first item onward, not first at checkout (A4).
+7. **Let** the buyer pick her area from a list, so the zone and fee come from that choice, not from a typed city name.
+8. **Show** a real phone and WhatsApp number, real customer photos or reviews, and the return rule on product, bag and checkout.
+9. **Present** every payment method on one screen as logos: COD, bKash, Nagad, Rocket, Upay, card, internet banking.
+10. **Hand** the payment to the gateway and bring the buyer back to Fawha with the bag intact on every outcome, and never ask for a transaction ID.
+11. **Design** the payment states: pending, success, cancelled, timeout, insufficient balance, OTP expired, duplicate payment, gateway down. Each one has a single next step, and COD is offered as the fallback.
+12. **Offer** a small, visible incentive to prepay over COD, to bring down the 7% failure rate. The amount is the client's call.
+13. **Confirm** the order with the delivery date, the order number and a tracking link, then offer "save my details" with a phone OTP.
+14. **Let** a returning buyer sign in by phone OTP and reorder a past box or mix in two taps, with her saved address and last payment method preselected.
+
+**Admin panel (desktop 1440px)**
+
+15. **List** today's orders, filtered by status, zone and payment method.
+16. **Generate** a packing list per box, jar by jar, with ingredient and grams, ready to print.
+17. **Track** stock in grams, with low-stock alerts.
+18. **Set** zone fees, the free-delivery threshold, and the minimum and maximum order without a developer.
+19. **Reconcile** gateway payments and COD cash collected by the courier.
+
+## 5. Constraints
+
+- **Platform:** responsive web first. Native app is phase 2, so components must translate to native without redesign.
+- **Floor:** 360px wide, mid-range Android, in-app browsers (Facebook, Instagram), patchy 4G. Pages stay light; no autoplay video.
+- **Brand:** the existing palette and type pair stay as the base.
+- **Stack:** the live site is custom PHP. The redesign must not require a framework change to ship.
+- **Payments:** one aggregator gateway (SSLCOMMERZ, aamarPay or ShurjoPay, the client's choice), and the redirect is hosted by that gateway.
+- **Accessibility:** WCAG 2.2 AA. Text contrast at least 4.5:1, touch targets at least 44px, and decorative glyphs hidden from screen readers.
+- **Language:** English UI. Bangla checkout labels are a later test (A5).
+- **Ownership:** Fawha's developer ships it. The designer does not touch the live site or the admin.
+
+## 6. Success criteria
+
+The baselines come from the client. Where a number is missing, it is listed under open questions and measured in the first two weeks after launch.
+
+| Signal | Today | Target, 3 months after launch |
+|---|---|---|
+| Delivery fee as a share of an average order | up to 54% on a small mix | under 20% |
+| Average order value | unknown (open) | +25% |
+| Orders that fail (refused or returned) | 7% | 4% or lower |
+| Share of orders prepaid (MFS or card) | 0% | 30% |
+| Repeat buyers within 60 days | unknown (open) | measured, then +X |
+
+**Behavioural signal:** on a phone, a first-time buyer builds a 12-jar box and reaches payment **without scrolling back up to check the total**. This is checked in a hallway test with five people on a real Android.
+
+---
+
+## Three calls only Sabbir can make
+
+My suggested answer is given for each; the call is yours.
+
+1. **Does the 12-jar box or the big jar lead on the home page?**
+   Suggestion: the 12-jar box leads, because it is the giftable, photographable format the site hides today, and it lifts the basket by design.
+   Confidence: guess.
+2. **How visible is the prepay incentive?** Is it a line at payment, or a badge from the bag onward?
+   Suggestion: a line in the bag ("Pay with bKash, save ৳20") and preselection at payment. A badge everywhere starts to read as a discount shop, which works against the premium brand.
+   Confidence: guess.
+3. **Does the admin panel use the same visual language as the storefront?**
+   Suggestion: the same tokens, but a denser layout and no serif display type in tables. Staff need speed, not mood.
+   Confidence: confident.
+
+## Open questions
+
+- Box price, grams per small jar, and the available big-jar sizes.
+- Average order value today, and the repeat-buyer rate.
+- The free-delivery threshold, minimum and maximum order amounts, and the prepay incentive amount.
+- The real phone and WhatsApp numbers.
+- The goal ranking (A1 is carried until the client answers).

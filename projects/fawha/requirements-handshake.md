@@ -32,7 +32,7 @@ tags: [fawha, grill-me, requirements-handshake]
 1. **Goal ranking.** All four goals (more orders, bigger basket, repeat orders, investor-ready brand) were named as equal. They pull against each other at the bag and the product page, so one has to lead.
 2. **Order mix:** "75% custom mix and 73% single product" adds up to 148%. Is it the share of orders that *contain* each?
 3. ~~Delivery outcomes~~ Answered: 5% returned (see section 1).
-4. **The 12-jar box:** does each of the 12 jars hold a different ingredient, or does the buyer fill them with mixes? Is there a fixed price for the box, and what size is each jar? Big jar: what weights are available?
+4. **The 12-jar box:** ~~single ingredients or mixes?~~ Answered 2026-12-01: **both.** Each of the 12 jars can hold one ingredient or a mix, chosen jar by jar. Still open: is there a fixed box price, what does each jar hold (grams), and what weights does the big jar come in?
 5. **Average basket value today**, in taka.
 5a. **Minimum and maximum order amounts** the client will set at launch.
 6. **Free-delivery threshold and minimum order:** will the client accept them, and at what amount?
