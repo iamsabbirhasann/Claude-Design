@@ -15,7 +15,9 @@ tags: [fawha, change-report, before-after, case-study]
 
 ## Page 01: Home (built: `01-home.html`)
 
-Compare: `../before/screenshots/desktop-01-home.jpg` with `screenshots/desktop-01-home.jpg`, and `mobile-01-home` with its pair.
+Compare `../before/screenshots/desktop-01-home.jpg` with `screenshots/desktop-01-home-hero.jpg` and `desktop-01-home-builder.jpg`. Compare `mobile-01-home` with `mobile-01-home-hero`, `-glass-jar` and `-contents`.
+
+**Note:** rows 1, 4 and 5 below describe v1. v2 (further down) moves the builder out of the hero, directly beneath it, and replaces the gram steppers with fill to size.
 
 | # | Before | After | Why it should bring more orders |
 |---|---|---|---|
@@ -34,6 +36,25 @@ Compare: `../before/screenshots/desktop-01-home.jpg` with `screenshots/desktop-0
 | 13 | Delivery and payment terms appear nowhere on home | **A plain FAQ:** fees, the free threshold, every payment method, the prepay saving, jar size, "Do I need an account? No" | It answers the four questions people otherwise send by message before ordering |
 | 14 | Decorative glyphs (✦ ✧ ❋) read out by screen readers (F13); moss and clay text below AA contrast | Glyphs removed. Every text colour now meets AA (`../tokens.md`). Tap targets are at least 44px | Easier to read in daylight on a cheap screen, which is most of the audience |
 | 15 | "Admin" link in the public footer (F4) | Removed | Security |
+
+### v2 (2026-12-01): normal hero, and the builder re-thought
+
+Sabbir reviewed v1 (`screenshots/desktop-01-home-v1-review.png`) and confirmed the containers: the small jar is a 50g clear cup, 12 to a box, and the big jar is glass in fixed 250g, 500g and 1kg sizes.
+
+**Hero.** Home now opens with a normal, photo-led hero: one headline, one line of copy, two CTAs (Build your 12-jar box, Fill a glass jar), a trust line, and the two formats as photo cards. The builder sits directly below it, and every CTA lands there in the right mode.
+
+**What was weak in the v1 builder, and the fix:**
+
+| v1 problem | Why it mattered | v2 fix |
+|---|---|---|
+| The big jar was set in free grams, with an "over capacity" error | The glass jar comes in fixed sizes, so free grams was the wrong model and the error state only existed because of it | **Fill to size.** Pick 250g, 500g or 1kg; the jar is always exactly that full. The buyer sets each ingredient's **share** (1× to 6×), and grams and percentages update live. The over/under error is gone |
+| A mix in a small jar was always an even split | No way to say "mostly almonds, a little raisin" | The same share control works for each 50g jar, plus an **Even split** reset |
+| The 12 slots all read "Mix · 4" | You could not tell jars apart without opening each one | Each slot shows the **mix name** (Energy, Protein), the single item's name, or "Almond + Cashew +1", and **its price** |
+| No signal when a jar was full | Tapping a fifth ingredient did nothing, silently | The tray says "Jar is at 4 ingredients" and greys out the rest |
+| Moving between jars meant hunting for the next empty slot | Slow over 12 jars | **Next empty jar →** button; Copy to next and Fill empty jars like this stay |
+| The preset chips scrolled sideways, hiding three of the five (visible in the v1 screenshot) | Hidden choices go unused | The chips wrap, so all five are visible |
+| Honey could go into a 50g dry cup (F11) | Liquid honey in a cup of dry nuts makes a sticky mess, and the live copy already says honey is separate | Honey is **glass jar only** in this prototype. **Client to confirm** |
+| The slot drawing was a generic jar | It did not match the real product | Slots are drawn as clear cups with a lid line, and the glass jar has a gold lid, matching the reference photos |
 
 **Kept on purpose:** the paper, forest and clay palette, Playfair Display with DM Sans, the product photography, and the friendly tone. The brand was the strongest part of the old site.
 

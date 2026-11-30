@@ -102,7 +102,8 @@ The baselines come from the client. Where a number is missing, it is listed unde
 
 ## Decisions added 2026-12-01 (Sabbir)
 
-- **The mix builder moves into the home hero.** A visitor can start building on the first screen, without visiting a second page.
+- ~~The mix builder moves into the home hero.~~ **Revised the same day:** home opens with a normal, photo-led hero. The builder follows directly below it, one tap away from the hero CTA.
+- **Containers:** the small jar is a 50g clear cup (12 make a box); the big jar is glass in fixed 250g, 500g and 1kg sizes. Because both sizes are fixed, the builder fills to the size and the buyer sets each ingredient's share, so a jar can never be over or under its size.
 - **The builder fits without a long list.** All 12 ingredients are visible and adjustable at once, as a compact grid with tap-to-add and pack chips, instead of 12 stacked rows. The jar and total stay in view.
 - **The 12-jar box leads on home.** Its small jars hold single items, mixes, or both, chosen jar by jar.
 - **The prepay incentive is one line in the bag.** There is no badge elsewhere.
