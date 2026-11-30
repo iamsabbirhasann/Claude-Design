@@ -23,14 +23,18 @@ tags: [fawha, grill-me, requirements-handshake]
 - Work order, set by Sabbir: **storefront → design system → case study first.** Payment detail, accounts and the admin panel follow.
 - Before and after are kept apart: `before/` is frozen, and `after/` mirrors its screen names.
 - The current brand (cream, forest green, terracotta, serif display) is the starting point. It gets evolved, not replaced.
+- **Order limits:** the client can set both a minimum and a maximum order. Both are admin settings, not fixed numbers in the design. The minimum protects the basket from delivery cost; the maximum protects stock and packing capacity. (Added 2026-12-01.)
+- **Delivery outcomes:** 93% delivered, 2% refused at the door, 5% returned. **7% of orders fail.** At 257 a week, that is about 18 orders a week going out and coming back on COD. It makes an MFS advance or prepay incentive worth designing, not just a nice option. (Added 2026-12-01.)
+- **Packaging has two formats.** A **box of 12 small jars** (the "cute" format), and **one big jar** sized by quantity. "257 box orders" is read as 257 orders a week. Packaging is a product choice the buyer makes, so Build Your Mix starts with the container. The live site shows only a "Mini jar" in the mix studio and never mentions the 12-jar box. (Added 2026-12-01.)
 
 ## 2. Open questions
 
 1. **Goal ranking.** All four goals (more orders, bigger basket, repeat orders, investor-ready brand) were named as equal. They pull against each other at the bag and the product page, so one has to lead.
 2. **Order mix:** "75% custom mix and 73% single product" adds up to 148%. Is it the share of orders that *contain* each?
-3. **Delivery outcomes:** 2% refused or returned plus 93% delivered is 95%. What happens to the other 5%?
-4. **"257 box orders":** is one box one order, or one jar?
+3. ~~Delivery outcomes~~ Answered: 5% returned (see section 1).
+4. **The 12-jar box:** does each of the 12 jars hold a different ingredient, or does the buyer fill them with mixes? Is there a fixed price for the box, and what size is each jar? Big jar: what weights are available?
 5. **Average basket value today**, in taka.
+5a. **Minimum and maximum order amounts** the client will set at launch.
 6. **Free-delivery threshold and minimum order:** will the client accept them, and at what amount?
 7. **Revision rounds and the sign-off name** (`engagement.md` sections 3 and 4).
 8. **The real phone and WhatsApp number** to show on the redesigned site.
