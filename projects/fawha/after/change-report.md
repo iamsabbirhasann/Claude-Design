@@ -189,3 +189,16 @@ Tested at 1366 × 768, 768 × 1024 and 360 × 780: no horizontal scroll and no J
 
 - **Colours cut from about 45 values to three families: ink, white and saffron** (see `../tokens.md`). Green, amber, blue, the forest logo green and the 12 per-ingredient bar colours are gone. Why: one accent means saffron always means "this matters" (the CTA, progress, what you selected), so the buyer is never asked to decode colour.
 - **New mark:** a fine ring with a lowercase f and a saffron dot, ink on light and white on the dark hero. It is also the favicon. It keeps the "f." from the live site, but it drops the forest-green tile that clashed with the new palette. **The client must approve the mark change.**
+
+### v4.2 (2026-12-01): no hidden charge in the total
+
+**Bug Sabbir caught:** a 1kg pistachio glass jar showed ৳850 for the ingredients but ৳970 in total. Delivery explains ৳60 of the gap. The other ৳60 was the **glass jar and packing charge** (a placeholder: ৳30 for 250g, ৳40 for 500g, ৳60 for 1kg, and ৳100 for the 6-jar box). v4 had dropped the summary column that listed it, so the charge was in the total but **nowhere on screen**. A charge the buyer cannot see is the fastest way to lose trust at checkout.
+
+**Fix:** every part of the total is now on screen.
+- **Order bar:** "Items ৳850 + jar ৳60 + delivery ৳60", where the total used to be shown as one sum. It wraps on a phone, so nothing is cut off.
+- **Jar panel:** "1000g · ৳850 + ৳60 jar · single".
+- **Size cards:** "৳910 with jar", and before anything is added, "Jar ৳60".
+
+Checked: 1kg honey gives items ৳300 + jar ৳60 + delivery ৳60 = ৳420 (৳480 outside Dhaka). 1kg pistachio gives ৳850 + ৳60 + ৳120 = ৳1,030 outside Dhaka.
+
+**Client to decide:** charge for the jar separately like this, or build it into the price per 100g? The live site charges a flat ৳15 "Jar & packing" for any size.

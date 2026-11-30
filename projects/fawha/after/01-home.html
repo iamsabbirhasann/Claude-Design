@@ -214,7 +214,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:var(--weight-display);lette
 .orderbar .wrap{display:flex;align-items:center;gap:var(--space-roomy);min-height:var(--size-sticky-bar);padding-block:var(--space-snug)}
 .ob-total{min-width:0;flex:1}
 .ob-total b{font:var(--weight-display) var(--text-xl) var(--font-display);letter-spacing:-.02em}
-.ob-total span{display:block;font-size:var(--text-xs);color:var(--color-text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ob-total span{display:block;font-size:var(--text-xs);color:var(--color-text-secondary);line-height:1.35}
 .ob-free{display:none;width:12rem;font-size:var(--text-xs);color:var(--color-text-secondary)}
 .meter{height:3px;border-radius:var(--radius-full);background:var(--color-surface-sunken);overflow:hidden;margin-top:6px}
 .meter span{display:block;height:100%;width:0;background:var(--color-accent-fill);transition:width var(--duration-slow) var(--ease-standard)}
@@ -570,7 +570,7 @@ function drawStrip() {
         '<span class="cup-tx" aria-hidden="true"><span class="cup-n">Jar ' + (i + 1) + '</span><span class="cup-l">' + l + '</span></span></button>';
     }).join('');
   } else {
-    $('sizes').innerHTML = '<span class="muted" style="margin-right:var(--space-tight)">Jar size</span>' + GLASS.map((s, i) => '<button type="button" class="size" data-size="' + i + '" aria-pressed="' + (i === S.size) + '"><b>' + s.label + '</b><span class="num">' + (ids(S.glass).length ? tk(cost(S.glass, s.g) + s.pack) : 'Glass, gold lid') + '</span></button>').join('');
+    $('sizes').innerHTML = '<span class="muted" style="margin-right:var(--space-tight)">Jar size</span>' + GLASS.map((s, i) => '<button type="button" class="size" data-size="' + i + '" aria-pressed="' + (i === S.size) + '"><b>' + s.label + '</b><span class="num">' + (ids(S.glass).length ? tk(cost(S.glass, s.g) + s.pack) + ' with jar' : 'Jar ' + tk(s.pack)) + '</span></button>').join('');
   }
 }
 function drawTray() {
@@ -596,7 +596,7 @@ function drawJar() {
   $('jarVis').innerHTML = box ? '<div class="jar-big" aria-hidden="true">' + (k.length ? fill(c, CUP_G, 20, 5, 30, 18) : '') + '</div>'
     : '<div class="glass-vis" aria-hidden="true"><div class="glass-lid"></div><div class="glass-body">' + (k.length ? fill(c, total, 36, 6, 24, 11) : '') + '</div></div>';
   $('jarTitle').textContent = box ? 'Jar ' + (S.sel + 1) + (c.name ? ' · ' + c.name : '') : 'Glass jar · ' + GLASS[S.size].label;
-  $('jarMeta').textContent = total + 'g · ' + (k.length ? tk(cost(c, total)) + (k.length > 1 ? ' · mix of ' + k.length : ' · single') : 'empty');
+  $('jarMeta').textContent = total + 'g · ' + (k.length ? tk(cost(c, total)) + (box ? '' : ' + ' + tk(GLASS[S.size].pack) + ' jar') + (k.length > 1 ? ' · mix of ' + k.length : ' · single') : 'empty');
   $('jarBar').innerHTML = k.map((id, n) => '<span style="width:' + (g[id] / total * 100) + '%;background:var(--color-accent-fill);opacity:' + SHADES[n] + '"></span>').join('');
   $('jarBar').style.display = k.length ? '' : 'none';
   $('contents').innerHTML = !k.length ? '<p class="empty-msg">Nothing in it yet. Pick from the ingredients.</p>' :
@@ -629,7 +629,7 @@ function draw() {
   if (ready && goods < MIN_ORDER) { msg = 'Minimum order ' + tk(MIN_ORDER) + '. Add ' + tk(MIN_ORDER - goods) + ' more'; ready = false; }
   else if (goods > MAX_ORDER) { msg = 'Over ' + tk(MAX_ORDER) + '? Message us on WhatsApp'; ready = false; }
   $('obTotal').textContent = tk(total);
-  $('obSub').textContent = msg || t.sub + (goods ? ' · delivery ' + (freeLeft ? tk(ZONES[S.zone]) : 'free') : '');
+  $('obSub').textContent = msg || (goods ? 'Items ' + tk(t.items) + ' + ' + (box ? 'box ' : 'jar ') + tk(t.pack) + ' + delivery ' + (freeLeft ? tk(ZONES[S.zone]) : 'free') : t.sub);
   $('obSub').style.color = msg ? 'var(--color-warning)' : '';
   $('obFree').textContent = goods && !freeLeft ? 'Free delivery unlocked' : tk(freeLeft) + ' to free delivery';
   $('obMeter').style.width = Math.min(100, goods / FREE_AT * 100) + '%';
