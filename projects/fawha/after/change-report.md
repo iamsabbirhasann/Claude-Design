@@ -151,3 +151,36 @@ Sabbir clarified that "6 ta kore" means **a box of 6 jars**, not 6 per row. The 
 
 - The jars now fill with 16 piece sprites each, so a full 50g cup reads as full.
 - One effect to watch: a box of six 50g jars of the cheapest items (peanut, seeds) costs about ৳130 with packing, below the ৳300 minimum (placeholder). The builder explains this and suggests a glass jar. **The client should set the minimum with the 6-jar box in mind.**
+
+### v4 (2026-12-01): a builder a first-time buyer understands on a laptop, and a posh hero
+
+**The problem Sabbir saw (1366 × 768 laptop):** a new visitor landed on the builder and could not tell what to do. The reasons:
+
+- The instructions were spread across three panels.
+- The ingredients sat below the fold, under the box.
+- The order summary took a whole column.
+- Nothing said "start here".
+
+**What changed in the builder:**
+
+| v3 | v4 | Why it is easier |
+|---|---|---|
+| No visible sequence | **Three numbered steps**, always on screen: 1 Pick a jar, 2 Tap what goes in, 3 Add to bag. The current step is outlined, and finished steps turn saffron with a tick | The buyer always knows where they are and what is next |
+| A big box panel, then the ingredients below it | **A slim strip of 6 jars** on top (a jar icon, "Jar 1", and its contents), then **the ingredients and the selected jar side by side** | At 1366 × 768 the jars, all 12 ingredients, the selected jar and the total fit in one screen (measured: content ends at 567px, the order bar starts at 691px) |
+| The tray title said "Jar 3 · 50g" | The tray asks **"What goes in jar 3?"**, and a guide line under it changes with the state: "Tap an ingredient to add it to jar 3", then "Added. Tap more to make a mix", then "Jar 3 has 4 ingredients, the most it holds" | The page explains itself, one sentence at a time |
+| Tiles with a hidden tick | Every tile shows **+**, which turns into **✓** when added. On first visit the tiles **pulse** gently twice | Tapping is obviously the action |
+| "Next empty jar" was a small chip in a tools row | A **"Next: jar 4 →"** primary button in the selected-jar panel, plus "Same in all empty jars" | Moving on is one obvious tap |
+| Presets filled only the selected jar | On an empty box, **"Fill all six with a favourite"** fills the whole box in one tap | The fastest path for undecided buyers: one tap, then Add to bag |
+| Grams and a parts multiplier (2×) | Grams, about how many pieces, and the **percentage** of the jar, with − and + | Percent is easier to read than "2×" |
+| A summary column on desktop and a sticky bar on mobile | **One order bar at every width:** the total, the progress to free delivery, the delivery zone, payment methods and the Add button | One place for the total and the button, on every device |
+
+**Hero:**
+- It went from two photo cards on cream to a **dark, single-image hero**: ink background, a warm saffron glow, and the clear-cup photo in an arched frame with a fine gold ring.
+- Two small glass badges sit on the image ("6 × 50g", "12 ingredients").
+- The headline is set in light and semibold Manrope ("The good stuff, **weighed by hand** for you."), with a gold primary button.
+- The header sits on the dark hero.
+- On phones the photo moves above the headline, so the first screen still shows the product.
+
+**Known limit:** the hero photo is Sabbir's 415px reference shot. It is sharp at the displayed size on a normal screen but soft on retina screens. **Fawha needs one high-resolution product photo (at least 1200px wide) before launch.**
+
+Tested at 1366 × 768, 768 × 1024 and 360 × 780: no horizontal scroll and no JavaScript errors. The full flow was run end to end: fill jar 1, Next, fill jar 2, Same in all empty jars, and the step 3 Add button shows ৳425.
