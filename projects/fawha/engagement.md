@@ -32,7 +32,7 @@ Home, Shop, Product, Build Your Mix, Bag, Checkout, Payment, Order confirmation,
 
 - Sign-up and sign-in use the phone number with an OTP. There is no password to forget.
 - Profile, saved addresses (Home, Office) with the delivery zone stored, order history, saved mixes, one-tap reorder, and the preferred payment method.
-- **Recommended:** keep guest checkout and offer "save my details" with an OTP *after* the order is placed. Forcing sign-up before checkout costs first-time COD buyers. With this approach the client still gets profiles, and the first order is not blocked. **The client decides.**
+- **Decided (2026-12-01):** guest checkout stays. After the order is placed, the confirmation screen offers "save my details for next time" with a phone OTP. That creates the account from the order's name, phone, address and zone, so nothing is typed twice. Sign-up is never forced before checkout. Sign-in stays available from the header for returning buyers.
 
 **D. Admin panel, desktop 1440px, Chrome.**
 
@@ -75,6 +75,6 @@ New scope gets a written estimate before work on it starts, and it is logged at 
 | Date | Request | Status |
 |---|---|---|
 | 2026-12-01 | All BD payment methods, painless payment | In scope (B) |
-| 2026-12-01 | Sign-up and profile so repeat orders need no re-typing | In scope (C) |
+| 2026-12-01 | Sign-up and profile so repeat orders need no re-typing | In scope (C). Account is saved after the order, not forced before it |
 | 2026-12-01 | Admin panel design | In scope (D) |
 | 2026-12-01 | Native app | Phase 2, out of this cycle |
