@@ -33,7 +33,7 @@ tags: [fawha, grill-me, requirements-handshake]
 2. **Order mix:** "75% custom mix and 73% single product" adds up to 148%. Is it the share of orders that *contain* each?
 3. ~~Delivery outcomes~~ Answered: 5% returned (see section 1).
 4. **Container formats, answered 2026-12-01 (Sabbir, with reference photos in `after/assets/`):**
-   - **Small jar:** a clear plastic cup with a hinged lid, **50g or less**. 12 of them make one box.
+   - **Small jar:** a clear plastic cup with a hinged lid, **50g or less**. **6 of them make one box** (changed from 12 by Sabbir, 2026-12-01).
    - **Big jar:** a glass jar with a gold lid, in **fixed sizes of 250g, 500g and 1kg**. There is no free gram amount.
    - **Honey goes in glass jars only, never in a 50g cup** (decided 2026-12-01).
    - Still open: is the small jar always 50g, or is there a smaller option (for example 30g)? What do the box and each glass jar size cost to pack?

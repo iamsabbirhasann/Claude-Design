@@ -9,7 +9,7 @@
 ```
 Land (FB / IG / Google)
   └─► Home = the builder
-        ├─ choose container: 12-Jar Box | Big Jar
+        ├─ choose container: 6-Jar Box | Glass Jar
         ├─ fill it (all 12 ingredients visible at once, no long list)
         ├─ see price + delivery progress live ──► Add to bag
         └─ or start from a favourite (5 ready mixes)

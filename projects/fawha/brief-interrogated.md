@@ -19,7 +19,7 @@ Fawha sells nuts, seeds, dates, dried fruit and honey by the gram out of Dhaka, 
 
 - **Delivery fee.** Shipping is a flat ৳80 against a real cost of ৳60 inside Dhaka and ৳120 outside, and on a small mix it is more than half the order.
 - **Failed orders.** 7% of orders fail at the door or come back, all of them on COD.
-- **Hidden product.** The 12-jar box, the product's most giftable format, never appears on the site.
+- **Hidden product.** The jar box, the product's most giftable format, never appears on the site.
 - **No repeat path.** Nothing helps a buyer reorder a mix they already built.
 
 Why now: the client is adding every Bangladeshi payment method, buyer accounts and an admin panel. All three touch every screen, so the storefront gets rebuilt on one design system at the same time, rather than patched three times.
@@ -29,7 +29,7 @@ Why now: the client is adding every Bangladeshi payment method, buyer accounts a
 **Primary: Nusrat, an office worker in Dhaka** (composite, built from the client's buyer list and A3).
 
 - She sees a Fawha reel on Instagram at lunch, taps through and lands in the in-app browser on a mid-range Android.
-- She wants a 12-jar box: some jars of plain almonds and cashews for her desk, a couple of mixed jars for her parents.
+- She wants a 6-jar box: a couple of jars of plain almonds and cashews for her desk, a couple of mixed jars for her parents.
 - She cares about knowing the full price, delivery included, before she commits, and about the shop being real (a phone number that rings, real photos, a delivery date).
 - She pays cash at the door, because she has never bought from Fawha before.
 - She does not care about the brand story, a newsletter, or creating an account before she has received anything.
@@ -55,8 +55,8 @@ Why now: the client is adding every Bangladeshi payment method, buyer accounts a
 
 **Storefront (responsive web, 360px floor, 1440px desktop)**
 
-1. **Show** the 12-jar box and the big jar as the two ways to buy, on the home page and at the start of Build Your Mix.
-2. **Let** the buyer fill each of the 12 jars with either one ingredient or a mix, jar by jar, with a running total for the box.
+1. **Show** the 6-jar box and the big jar as the two ways to buy, on the home page and at the start of Build Your Mix.
+2. **Let** the buyer fill each of the 6 jars with either one ingredient or a mix, jar by jar, with a running total for the box.
 3. **Keep** the jar preview, total weight, price and delivery progress visible in a sticky bar while she adds grams on a phone.
 4. **Offer** pack-size shortcuts (for example 100g, 250g, 500g) next to the gram stepper on product pages.
 5. **Enforce** the client-set minimum and maximum order, and explain each limit at the moment it bites, with the amount still needed.
@@ -101,22 +101,22 @@ The baselines come from the client. Where a number is missing, it is listed unde
 | Share of orders prepaid (MFS or card) | 0% | 30% |
 | Repeat buyers within 60 days | unknown (open) | measured, then +X |
 
-**Behavioural signal:** on a phone, a first-time buyer builds a 12-jar box and reaches payment **without scrolling back up to check the total**. This is checked in a hallway test with five people on a real Android.
+**Behavioural signal:** on a phone, a first-time buyer builds a 6-jar box and reaches payment **without scrolling back up to check the total**. This is checked in a hallway test with five people on a real Android.
 
 ---
 
 ## Decisions added 2026-12-01 (Sabbir)
 
 - ~~The mix builder moves into the home hero.~~ **Revised the same day:** home opens with a normal, photo-led hero. The builder follows directly below it, one tap away from the hero CTA.
-- **Containers:** the small jar is a 50g clear cup (12 make a box); the big jar is glass in fixed 250g, 500g and 1kg sizes. Because both sizes are fixed, the builder fills to the size and the buyer sets each ingredient's share, so a jar can never be over or under its size.
+- **Containers:** the small jar is a 50g clear cup (6 make a box, changed from 12 on 2026-12-01); the big jar is glass in fixed 250g, 500g and 1kg sizes. Because both sizes are fixed, the builder fills to the size and the buyer sets each ingredient's share, so a jar can never be over or under its size.
 - **The builder fits without a long list.** All 12 ingredients are visible and adjustable at once, as a compact grid with tap-to-add and pack chips, instead of 12 stacked rows. The jar and total stay in view.
-- **The 12-jar box leads on home.** Its small jars hold single items, mixes, or both, chosen jar by jar.
+- **The 6-jar box leads on home (it was 12 until 2026-12-01).** Its small jars hold single items, mixes, or both, chosen jar by jar.
 - **The prepay incentive is one line in the bag.** There is no badge elsewhere.
 - **Brief scope:** every page and section of fawha.com gets redesigned (see `before/site-analysis.md` section 6b for the full inventory). The finished work comes with a change report saying what changed and why it should bring in more customers.
 
 ## Three calls only Sabbir can make
 
-1. ~~Box or big jar first on home~~ Decided: the 12-jar box.
+1. ~~Box or big jar first on home~~ Decided: the jar box (now 6 jars).
 2. ~~Prepay incentive visibility~~ Decided: one line in the bag.
 3. **Does the admin panel use the same visual language as the storefront?** (still open)
    Suggestion: the same tokens, but a denser layout and no serif display type in tables. Staff need speed, not mood.

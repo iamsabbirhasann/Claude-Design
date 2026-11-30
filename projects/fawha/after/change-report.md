@@ -144,3 +144,10 @@ From `../brief-interrogated.md`, measured over the 3 months after launch:
 - failed orders down from 7% to 4%
 - 30% of orders prepaid
 - a first-time buyer on a phone builds a box and reaches payment without scrolling back to check the total (hallway test with five people)
+
+### v3.1 (2026-12-01): the box holds 6 jars
+
+Sabbir clarified that "6 ta kore" means **a box of 6 jars**, not 6 per row. The box is now 6 × 50g (300g), shown as one row of six cups at every width. Earlier rows in this report that say "12-jar box" describe v1 to v3 and are kept as history.
+
+- The jars now fill with 16 piece sprites each, so a full 50g cup reads as full.
+- One effect to watch: a box of six 50g jars of the cheapest items (peanut, seeds) costs about ৳130 with packing, below the ৳300 minimum (placeholder). The builder explains this and suggests a glass jar. **The client should set the minimum with the 6-jar box in mind.**
