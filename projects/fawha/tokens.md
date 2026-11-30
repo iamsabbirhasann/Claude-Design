@@ -16,6 +16,8 @@ tags: [fawha, design-tokens, design-system, rebrand]
 - **The food is the colour.** Twelve clear cups of nuts and dried fruit carry the colour, so the interface stays quiet around them.
 - **The logo stays as it is** (the forest "f" mark and the FAWHA wordmark). It is the one place the old forest green survives, held as a logo-only token.
 
+**Pricing rule (2026-12-01):** the jar, box and packing are included in the price per 100g, so no packaging line appears anywhere in the UI.
+
 **v4 refinement (2026-12-01): three colours, new mark.** Sabbir asked for no more than three colours, because more confuse the buyer and make the design feel odd. The whole system now uses three colour families. Every grey is a tint of ink, and every warm tone is a tint of saffron.
 
 | Colour | Shades used | What it does |

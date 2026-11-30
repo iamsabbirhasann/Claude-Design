@@ -202,3 +202,49 @@ Tested at 1366 × 768, 768 × 1024 and 360 × 780: no horizontal scroll and no J
 Checked: 1kg honey gives items ৳300 + jar ৳60 + delivery ৳60 = ৳420 (৳480 outside Dhaka). 1kg pistachio gives ৳850 + ৳60 + ৳120 = ৳1,030 outside Dhaka.
 
 **Client to decide:** charge for the jar separately like this, or build it into the price per 100g? The live site charges a flat ৳15 "Jar & packing" for any size.
+
+### v5 (2026-12-01): one landing page, one theme, one bag
+
+**Decision (Sabbir):** the jar, box and packing are **included in the price per 100g**. There is no separate charge, and the FAQ says so. **The client should check whether the per-100g prices need to rise to cover the jar.**
+
+**Why the page felt like several websites stitched together:**
+- Each section had its own heading style, its own card style and its own background.
+- Trust appeared twice, as a band and in the story.
+- The WhatsApp block floated alone.
+- The shop cards had three price buttons that did not say what they did.
+
+**One theme, applied everywhere:**
+- **One rhythm of surfaces.** Dark at the top, the middle and the bottom (hero, Why Fawha, footer), with light sections between them. The dark sections bookend the page; the light ones carry the work.
+- **One section header.** Every section opens the same way: an eyebrow with a saffron rule, a title, and one line saying why the section is there.
+- **One card.** A 1px line, a 6px radius and white. The builder, the products and the reviews all use it.
+- **Three colours:** ink, white and saffron.
+
+**The page, in the order a buyer needs it, and why each section is there:**
+
+| # | Section | Surface | What it is for | Why it sits here |
+|---|---|---|---|---|
+| 1 | Hero | Dark | The promise ("weighed by hand"), the two ways to buy, three facts (packed today, COD, a phone number) | A Facebook visitor decides in seconds whether to stay. One message, one photo, one obvious button |
+| 2 | Build your own | Warm | The main way to buy: a 6-jar box or a glass jar, in three steps | 75% of orders include a custom mix. It is the product, so it comes first |
+| 3 | Shop by the pack | White | The second way to buy: one ingredient in 100g, 250g or 500g | For the buyer who just wants almonds, and for topping up to the minimum or to free delivery |
+| 4 | Why Fawha | Dark | The story, plus four promises (packed today, pay how you like, a person answers, replacement) | Trust comes after the buyer has seen the product and the prices, at the moment they are deciding |
+| 5 | Reviews | White | Proof from real buyers (slots only, no invented quotes) | Social proof right after the promises backs them up |
+| 6 | Delivery and payment | Warm | The five questions people ask before a first order, with "Is the jar included?" added | The last doubts before paying, answered without a message |
+| 7 | Footer | Dark | The WhatsApp opt-in, then navigation and contact | The WhatsApp block folded into the footer, so it stops floating alone |
+
+The separate trust band was cut, because the hero facts and the Why Fawha promises already cover it.
+
+**How the shop section works now** ("Just one thing? Pick a pack."):
+1. A three-step line under the header says what to do: choose a pack size, see the price, add to bag.
+2. Each card has a **pack selector** (100g, 250g, 500g; 250g is selected by default). The big price updates with it, and the price per 100g stays under it for comparison.
+3. **Add** puts that pack in the bag. The card shows a saffron "In bag · 1" tag, and the bar updates.
+
+**One bag for everything, and one bar with two modes:**
+- **While the builder is on screen,** the bar is about **this box or jar**: "This 6-jar box ৳184 · jar included · delivery ৳60", and its button **adds the box to the bag**. When the box is done, it says "Added to your bag. Build another, or shop by the pack below."
+- **Anywhere else,** the bar is about **the bag**: "1 item · delivery ৳60 · minimum order ৳300", and its button is **View bag** (or **View bag · checkout** once the minimum is met).
+- The free-delivery meter and the minimum order are always worked out on the whole bag plus the box being built. A ৳184 box can go into the bag, and the buyer is told how much more reaches the ৳300 minimum, "here or from the shop".
+
+Tested at 1366 × 768, 768 × 1024 and 360 × 780 with no horizontal scroll and no JavaScript errors. Flow checked:
+- An Energy box (৳184) goes into the bag.
+- A 500g almond pack (৳365) is added to it.
+- The bag shows 2 items for ৳609 including delivery.
+- A 1kg honey glass jar shows ৳300 with no jar charge.
