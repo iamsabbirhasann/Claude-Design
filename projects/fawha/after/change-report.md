@@ -248,3 +248,13 @@ Tested at 1366 × 768, 768 × 1024 and 360 × 780 with no horizontal scroll and 
 - A 500g almond pack (৳365) is added to it.
 - The bag shows 2 items for ৳609 including delivery.
 - A 1kg honey glass jar shows ৳300 with no jar charge.
+
+### v5.1 (2026-12-01): buttons fixed
+
+- **Hero:** "Shop by the pack" was squeezed into a narrow, four-line box at tablet width. Button labels no longer wrap; the button row wraps instead. Both hero buttons now measure 52px tall.
+- **Shop card:** the solid black size tabs and the black square ADD button looked heavy and unfinished, and repeated across 12 cards they made a wall of black. Now:
+  - The card is borderless, on a warm image well.
+  - Name and price per 100g sit on one line.
+  - The sizes are quiet pills, and the selected size gets a thin ink outline.
+  - **One full-width outline button says exactly what it adds, and for how much:** "Add 250g ৳183". It fills ink on hover, and once the product is in the bag.
+  - The "1, 2, 3" helper line was cut, because the button now says it.

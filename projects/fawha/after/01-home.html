@@ -103,7 +103,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:var(--weight-display);lette
 .bag-btn{min-height:var(--size-touch-min);padding:0 var(--space-comfortable);border:1px solid currentColor;border-radius:var(--radius-full);display:inline-flex;align-items:center;gap:var(--space-tight);font-size:var(--text-sm);text-decoration:none}
 
 /* Buttons and chips */
-.btn{min-height:3.25rem;border:1px solid var(--color-action);border-radius:var(--radius-control);background:var(--color-action);color:var(--color-action-text);font-weight:var(--weight-medium);font-size:var(--text-sm);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:0 1.75rem;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-tight);text-decoration:none;transition:background var(--duration-fast) var(--ease-standard)}
+.btn{min-height:3.25rem;border:1px solid var(--color-action);border-radius:var(--radius-control);background:var(--color-action);color:var(--color-action-text);font-weight:var(--weight-medium);font-size:var(--text-sm);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:0 1.75rem;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-tight);text-decoration:none;transition:background var(--duration-fast) var(--ease-standard)}
 .btn:hover{background:var(--color-action-hover)}
 .btn:disabled{background:var(--color-surface-sunken);border-color:var(--color-surface-sunken);color:var(--color-text-secondary);cursor:not-allowed}
 .btn.block{width:100%}
@@ -219,29 +219,29 @@ h1,h2,h3{font-family:var(--font-display);font-weight:var(--weight-display);lette
 .note-inc{margin:0;font-size:var(--text-xs);color:var(--color-text-secondary)}
 .ob-total span.warn{color:var(--color-warning)}
 
-/* 3. SHOP (light) */
-.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-comfortable)}
-.prod{display:flex;flex-direction:column;min-width:0;overflow:hidden}
-.prod .im{position:relative;display:block;background:var(--color-surface);aspect-ratio:1/0.9;overflow:hidden;border-bottom:1px solid var(--color-border-divider)}
-.prod .im img{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain;transition:transform .8s var(--ease-standard)}
+/* 3. SHOP (light): borderless product, quiet size pills, one button that says what it adds */
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem var(--space-comfortable)}
+.prod{display:flex;flex-direction:column;min-width:0}
+.prod .im{position:relative;display:block;background:var(--color-surface);border-radius:var(--radius-card);aspect-ratio:1/1;overflow:hidden}
+.prod .im img{position:absolute;inset:17%;width:66%;height:66%;object-fit:contain;transition:transform .8s var(--ease-standard)}
 .prod .im:hover img{transform:scale(1.05)}
-.prod .cat{position:absolute;top:10px;left:12px;font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-secondary)}
-.prod .in{position:absolute;top:8px;right:8px;font-size:.6875rem;background:var(--color-accent-fill);color:var(--color-accent-fill-text);border-radius:var(--radius-full);padding:2px 8px;display:none}
+.prod .cat{position:absolute;top:12px;left:14px;font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-secondary)}
+.prod .in{position:absolute;top:10px;right:10px;font-size:.6875rem;background:var(--color-accent-fill);color:var(--color-accent-fill-text);border-radius:var(--radius-full);padding:2px 9px;display:none}
 .prod.has .in{display:block}
-.prod .bd{padding:var(--space-snug) var(--space-snug) var(--space-comfortable);display:flex;flex-direction:column;gap:var(--space-tight);flex:1}
+.prod .bd{padding-top:var(--space-snug);display:flex;flex-direction:column;gap:6px;flex:1}
+.prod .top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-tight)}
 .prod h3{font-size:var(--text-base);letter-spacing:-.01em}
 .prod h3 a{text-decoration:none}
+.prod .per{font-size:var(--text-xs);color:var(--color-text-secondary);white-space:nowrap}
 .prod .ds{font-size:var(--text-xs);color:var(--color-text-secondary);margin:0;line-height:1.5}
-.packsel{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--color-border-divider);border-radius:var(--radius-control);overflow:hidden;margin-top:auto}
-.packsel button{min-height:2.5rem;border:0;background:var(--color-background);cursor:pointer;font-size:var(--text-xs);border-left:1px solid var(--color-border-divider)}
-.packsel button:first-child{border-left:0}
-.packsel button[aria-pressed="true"]{background:var(--color-action);color:var(--color-action-text)}
-.buy{display:flex;align-items:center;justify-content:space-between;gap:var(--space-tight)}
-.buy .pr b{font:var(--weight-display) var(--text-lg) var(--font-display);letter-spacing:-.02em;display:block;line-height:1.1}
-.buy .pr span{font-size:.6875rem;color:var(--color-text-secondary)}
-.buy .btn{min-height:2.5rem;padding:0 .9rem;font-size:.75rem}
-.how{display:grid;gap:var(--space-tight) var(--space-roomy);grid-template-columns:repeat(3,auto);justify-content:start;font-size:var(--text-sm);color:var(--color-text-secondary);margin-top:-1rem;margin-bottom:2rem}
-.how span::before{content:attr(data-n);display:inline-grid;place-items:center;width:1.4rem;height:1.4rem;border:1px solid var(--color-border-input);border-radius:var(--radius-full);font-size:.6875rem;margin-right:.5rem;color:var(--color-text-primary)}
+.packsel{display:flex;gap:4px;margin-top:auto;padding-top:var(--space-tight)}
+.packsel button{flex:1;min-height:2.25rem;border:1px solid transparent;border-radius:var(--radius-full);background:none;cursor:pointer;font-size:var(--text-xs);color:var(--color-text-secondary);transition:color var(--duration-fast),border-color var(--duration-fast)}
+.packsel button:hover{color:var(--color-text-primary)}
+.packsel button[aria-pressed="true"]{border-color:var(--color-border-selected);color:var(--color-text-primary);font-weight:var(--weight-medium)}
+.addbtn{width:100%;min-height:2.75rem;display:flex;align-items:center;justify-content:space-between;gap:var(--space-tight);padding:0 var(--space-comfortable);border:1px solid var(--color-border-selected);border-radius:var(--radius-control);background:transparent;cursor:pointer;font-size:var(--text-sm);transition:background var(--duration-fast) var(--ease-standard),color var(--duration-fast)}
+.addbtn span{white-space:nowrap}
+.addbtn b{font-weight:var(--weight-display);font-variant-numeric:tabular-nums}
+.addbtn:hover,.prod.has .addbtn{background:var(--color-action);color:var(--color-action-text)}
 
 /* 4. WHY FAWHA (dark) */
 .why-grid{display:grid;gap:2.5rem}
@@ -314,11 +314,9 @@ h1,h2,h3{font-family:var(--font-display);font-weight:var(--weight-display);lette
   .badge{left:-14%;bottom:10%;padding:6px 10px}.badge.two{display:none}
   .steps li{flex:0 0 auto}
   .btn-ghost{display:none}
-  .how{grid-template-columns:1fr}
   .promises{grid-template-columns:1fr}
   .promise:nth-child(odd){border-right:0;padding-right:0}
   .promise:nth-child(even){padding-left:0}
-  .buy{flex-wrap:wrap}.buy .btn{width:100%}
 }
 @media (min-width:760px){
   .tray{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -446,7 +444,6 @@ h1,h2,h3{font-family:var(--font-display);font-weight:var(--weight-display);lette
       <div><p class="eyebrow">Shop by the pack</p><h2 id="shop-title">Just one thing? Pick a pack.</h2><p class="sub">Every ingredient on its own, sealed fresh in 100g, 250g or 500g.</p></div>
       <div class="cats" role="group" aria-label="Filter the shop" id="shopCats"></div>
     </div>
-    <p class="how" aria-label="How it works"><span data-n="1">Choose a pack size</span><span data-n="2">See the price</span><span data-n="3">Add to bag</span></p>
     <div class="shop-grid" id="shopGrid"></div>
   </div>
 </section>
@@ -645,13 +642,12 @@ function drawShop() {
   $('shopCats').innerHTML = CATS.map(x => '<button type="button" class="chip" data-shopcat="' + x + '" aria-pressed="' + (x === S.shopCat) + '">' + x + '</button>').join('');
   $('shopGrid').innerHTML = P.filter(p => S.shopCat === 'All' || p.cat === S.shopCat).map(p => {
     const g = S.pack[p.id] || 250, n = S.bag.filter(i => i.single === p.id).length;
-    return '<article class="card prod' + (n ? ' has' : '') + '"><a class="im" href="#" aria-label="' + p.name + ' details"><span class="cat">' + p.cat + '</span><span class="in">In bag · ' + n + '</span><img src="' + p.img + '" alt="' + p.name + '" loading="lazy"></a>' +
-      '<div class="bd"><h3><a href="#">' + p.name + '</a></h3><p class="ds">' + p.desc + '</p>' +
+    return '<article class="prod' + (n ? ' has' : '') + '"><a class="im" href="#" aria-label="' + p.name + ' details"><span class="cat">' + p.cat + '</span><span class="in">In bag · ' + n + '</span><img src="' + p.img + '" alt="' + p.name + '" loading="lazy"></a>' +
+      '<div class="bd"><div class="top"><h3><a href="#">' + p.name + '</a></h3><span class="per num">৳' + p.price + ' / 100g</span></div><p class="ds">' + p.desc + '</p>' +
       '<div class="packsel" role="group" aria-label="' + p.name + ' pack size">' + PACKS.map(x => '<button type="button" data-p="' + p.id + '" data-g="' + x + '" aria-pressed="' + (x === g) + '">' + x + 'g</button>').join('') + '</div>' +
-      '<div class="buy"><div class="pr num"><b>' + tk(p.price * g / 100) + '</b><span>' + g + 'g · ৳' + p.price + ' per 100g</span></div><button type="button" class="btn sm" data-buy="' + p.id + '">Add</button></div></div></article>';
+      '<button type="button" class="addbtn" data-buy="' + p.id + '"><span>' + 'Add ' + g + 'g' + '</span><b>' + tk(p.price * g / 100) + '</b></button></div></article>';
   }).join('');
 }
-/* One bar, two modes. Building: it shows this box and adds it. Anywhere else: it shows the bag. */
 function drawBar() {
   const goods = bagTotal(), b = build(), n = S.bag.length, items = n + ' item' + (n === 1 ? '' : 's');
   const building = S.inBuilder;
