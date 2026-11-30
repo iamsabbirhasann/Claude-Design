@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="144" height="144">
+  <!-- Fawha mark, Clean Pantry (2026-12-01): a fine ring, a lowercase f, and a saffron dot.
+       It keeps the "f." of the live mark. Use currentColor for ink on light or white on dark; the dot stays saffron. -->
+  <circle cx="18" cy="18" r="16.75" fill="none" stroke="#141414" stroke-width="1.25"/>
+  <path d="M20.6 10.6c-.55-.32-1.2-.48-1.95-.48-2.1 0-3.35 1.4-3.35 3.75V26.2M12.6 16.1h6.6" fill="none" stroke="#141414" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="22.6" cy="24.6" r="1.75" fill="#e3a21a"/>
+</svg>

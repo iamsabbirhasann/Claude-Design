@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fawha Home Redesign</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='17' fill='%23141414'/%3E%3Cpath d='M20.6 10.6c-.55-.32-1.2-.48-1.95-.48-2.1 0-3.35 1.4-3.35 3.75V26.2M12.6 16.1h6.6' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='22.6' cy='24.6' r='2' fill='%23e3a21a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&text=f&display=swap" rel="stylesheet">
 <!--
   Fawha redesign, 01 Home, v4 (Clean Pantry, minimal luxury).
   Pairs with before/screenshots/desktop-01-home.jpg and mobile-01-home.jpg.
@@ -22,23 +22,22 @@
 -->
 <style>
 :root{
-  --palette-white:#ffffff;--palette-canvas:#f7f6f3;--palette-stone-100:#efede8;--palette-stone-200:#e4e1da;
-  --palette-ink-900:#141414;--palette-ink-950:#0d0d0c;--palette-ink-600:#5a5853;--palette-ink-400:#8c8880;
-  --palette-saffron-100:#fbf4e2;--palette-saffron-500:#e3a21a;--palette-saffron-300:#efc66a;--palette-saffron-800:#7a5200;
-  --palette-leaf-100:#e8f0eb;--palette-leaf-700:#2f6b4f;--palette-red-700:#b3261e;--palette-amber-800:#8a5a00;--palette-blue-700:#2f5d7c;
-  --palette-logo-forest:#213d2a;
+  /* THREE COLOURS ONLY: Ink, White, Saffron. Every other value is a tint of one of them. */
+  --palette-ink-900:#141414;--palette-ink-600:#5a5853;--palette-ink-400:#8c8880;--palette-ink-200:#e4e1da;--palette-ink-100:#efede8;
+  --palette-white:#ffffff;--palette-white-warm:#f7f6f3;
+  --palette-saffron-100:#fbf4e2;--palette-saffron-300:#efc66a;--palette-saffron-500:#e3a21a;--palette-saffron-800:#7a5200;
 
-  --color-background:var(--palette-white);--color-surface:var(--palette-canvas);--color-surface-sunken:var(--palette-stone-100);
-  --color-surface-highlight:var(--palette-saffron-100);--color-surface-success:var(--palette-leaf-100);--color-surface-brand:var(--palette-ink-950);
+  --color-background:var(--palette-white);--color-surface:var(--palette-white-warm);--color-surface-sunken:var(--palette-ink-100);
+  --color-surface-highlight:var(--palette-saffron-100);--color-surface-brand:var(--palette-ink-900);
   --color-text-primary:var(--palette-ink-900);--color-text-secondary:var(--palette-ink-600);--color-text-eyebrow:var(--palette-ink-600);
   --color-text-accent:var(--palette-saffron-800);--color-text-link:var(--palette-ink-900);
-  --color-text-on-brand:#f3f1ec;--color-text-on-brand-muted:#a9a59d;--color-text-on-brand-accent:var(--palette-saffron-300);
-  --color-action:var(--palette-ink-900);--color-action-hover:#2b2b2a;--color-action-text:var(--palette-white);
+  --color-text-on-brand:var(--palette-white);--color-text-on-brand-muted:rgba(255,255,255,.62);--color-text-on-brand-accent:var(--palette-saffron-300);
+  --color-action:var(--palette-ink-900);--color-action-hover:#2a2a2a;--color-action-text:var(--palette-white);
   --color-accent-fill:var(--palette-saffron-500);--color-accent-fill-text:var(--palette-ink-900);
-  --color-border-divider:var(--palette-stone-200);--color-border-input:var(--palette-ink-400);--color-border-selected:var(--palette-ink-900);--color-border-focus:var(--palette-saffron-800);
-  --color-border-on-brand:rgba(243,241,236,.18);
-  --color-error:var(--palette-red-700);--color-warning:var(--palette-amber-800);--color-success:var(--palette-leaf-700);--color-info:var(--palette-blue-700);
-  --color-logo:var(--palette-logo-forest);
+  --color-border-divider:var(--palette-ink-200);--color-border-input:var(--palette-ink-400);--color-border-selected:var(--palette-ink-900);--color-border-focus:var(--palette-saffron-800);
+  --color-border-on-brand:rgba(255,255,255,.16);--color-glass:var(--color-glass);
+  --color-warning:var(--palette-saffron-800);--color-success:var(--palette-ink-900);
+  --color-logo:currentColor;--color-logo-dot:var(--palette-saffron-500);
 
   --font-display:"Manrope","Inter",Arial,sans-serif;--font-body:"Inter",Arial,sans-serif;
   --text-xs:.75rem;--text-sm:.875rem;--text-base:1rem;--text-lg:1.125rem;--text-xl:1.5rem;--text-2xl:2rem;--text-3xl:2.5rem;--text-4xl:4.25rem;
@@ -76,7 +75,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:var(--weight-display);lette
 .header{position:absolute;top:0;left:0;right:0;z-index:5;color:var(--color-text-on-brand)}
 .header .wrap{display:flex;align-items:center;gap:var(--space-roomy);min-height:4.5rem;border-bottom:1px solid var(--color-border-on-brand)}
 .logo{display:flex;align-items:center;gap:var(--space-tight);text-decoration:none;color:inherit}
-.logo-mark{width:2.25rem;height:2.25rem;border-radius:.6rem;background:var(--color-logo);color:#fffdf8;display:grid;place-items:center;font:600 1.25rem "Playfair Display",Georgia,serif;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.logo-mark{width:2.25rem;height:2.25rem;flex:none;color:var(--color-logo)}
 .logo-word{font-weight:600;letter-spacing:.2em;font-size:.95rem}
 .nav{display:none;gap:2rem;margin:0 auto}
 .nav a{color:inherit;text-decoration:none;font-size:var(--text-sm);letter-spacing:.02em;opacity:.85}
@@ -112,8 +111,8 @@ h1,h2,h3{font-family:var(--font-display);font-weight:var(--weight-display);lette
 .hero-trust b{display:block;color:var(--color-text-on-brand);font-size:var(--text-sm);font-weight:var(--weight-medium);margin-bottom:2px}
 .hero-visual{position:relative;justify-self:center;width:min(100%,24rem);aspect-ratio:415/600}
 .hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;border-radius:999px 999px var(--radius-card) var(--radius-card);-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-.hero-visual .ring{position:absolute;inset:-14px -14px auto;height:62%;border:1px solid rgba(239,198,106,.45);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
-.hero-badge{position:absolute;left:-6%;bottom:16%;background:rgba(13,13,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--color-border-on-brand);border-radius:var(--radius-card);padding:var(--space-snug) var(--space-comfortable);font-size:var(--text-xs);color:var(--color-text-on-brand-muted)}
+.hero-visual .ring{position:absolute;inset:-14px -14px auto;height:62%;border:1px solid rgba(227,162,26,.45);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+.hero-badge{position:absolute;left:-6%;bottom:16%;background:rgba(20,20,20,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--color-border-on-brand);border-radius:var(--radius-card);padding:var(--space-snug) var(--space-comfortable);font-size:var(--text-xs);color:var(--color-text-on-brand-muted)}
 .hero-badge b{display:block;color:var(--color-text-on-brand);font:var(--weight-medium) var(--text-base) var(--font-display);letter-spacing:-.01em}
 .hero-badge.two{left:auto;right:-4%;bottom:auto;top:18%}
 
@@ -143,7 +142,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:var(--weight-display);lette
 .cup{position:relative;border:1px solid var(--color-border-divider);border-radius:var(--radius-card);background:var(--color-background);cursor:pointer;padding:6px 4px;display:flex;align-items:center;gap:var(--space-tight);min-width:0;text-align:left;transition:border-color var(--duration-default) var(--ease-standard)}
 .cup:hover{border-color:var(--color-border-input)}
 .cup[aria-pressed="true"]{border-color:var(--color-border-selected);box-shadow:inset 0 0 0 1px var(--color-border-selected)}
-.cup-vis{flex:none;width:2.75rem;aspect-ratio:1/0.85;position:relative;border:1px solid rgba(140,136,128,.45);border-top:2px solid rgba(140,136,128,.55);border-radius:2px 2px 42% 42%/2px 2px 32% 32%;background:linear-gradient(180deg,#fff,#f7f6f3);overflow:hidden}
+.cup-vis{flex:none;width:2.75rem;aspect-ratio:1/0.85;position:relative;border:1px solid var(--color-glass);border-top:2px solid var(--color-glass);border-radius:2px 2px 42% 42%/2px 2px 32% 32%;background:linear-gradient(180deg,var(--palette-white),var(--palette-white-warm));overflow:hidden}
 .cup-vis img,.jar-big img,.glass-body img{position:absolute;width:var(--w);left:var(--x);bottom:var(--y);transform:rotate(var(--r));pointer-events:none}
 .cup-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--color-text-secondary);font-weight:var(--weight-light)}
 .cup-tx{min-width:0;display:flex;flex-direction:column}
@@ -180,10 +179,10 @@ h1,h2,h3{font-family:var(--font-display);font-weight:var(--weight-display);lette
 /* The selected jar */
 .jarpanel{display:flex;flex-direction:column;gap:var(--space-snug)}
 .jarhead{display:flex;align-items:center;gap:var(--space-comfortable)}
-.jar-big{flex:none;position:relative;width:5.5rem;aspect-ratio:1/0.85;border:1px solid rgba(140,136,128,.5);border-top:3px solid rgba(140,136,128,.6);border-radius:3px 3px 42% 42%/3px 3px 32% 32%;background:linear-gradient(180deg,#fff,#f7f6f3);overflow:hidden}
+.jar-big{flex:none;position:relative;width:5.5rem;aspect-ratio:1/0.85;border:1px solid var(--color-glass);border-top:3px solid var(--color-glass);border-radius:3px 3px 42% 42%/3px 3px 32% 32%;background:linear-gradient(180deg,var(--palette-white),var(--palette-white-warm));overflow:hidden}
 .glass-vis{flex:none;width:5.5rem;display:flex;flex-direction:column;align-items:center}
-.glass-lid{width:60%;height:.6rem;border-radius:.2rem .2rem .1rem .1rem;background:linear-gradient(#e7bf62,#b68a3a)}
-.glass-body{position:relative;width:100%;aspect-ratio:3/3.4;margin-top:2px;border:1px solid rgba(140,136,128,.5);border-radius:.8rem .8rem 1.1rem 1.1rem;background:linear-gradient(90deg,#fff,#f7f6f3 60%,#fff);overflow:hidden}
+.glass-lid{width:60%;height:.6rem;border-radius:.2rem .2rem .1rem .1rem;background:var(--color-accent-fill)}
+.glass-body{position:relative;width:100%;aspect-ratio:3/3.4;margin-top:2px;border:1px solid var(--color-glass);border-radius:.8rem .8rem 1.1rem 1.1rem;background:linear-gradient(90deg,var(--palette-white),var(--palette-white-warm) 60%,var(--palette-white));overflow:hidden}
 .jarhead h3{margin:0;font-size:var(--text-lg);letter-spacing:-.01em}
 .jarhead p{margin:2px 0 0}
 .contents{display:grid}
@@ -199,7 +198,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:var(--weight-display);lette
 .share button:disabled{opacity:.3;cursor:not-allowed}
 .share output{min-width:2.25rem;text-align:center;font-size:var(--text-xs)}
 .bar{display:flex;height:4px;border-radius:var(--radius-full);overflow:hidden;background:var(--color-surface-sunken)}
-.bar span{display:block;height:100%}
+.bar span{display:block;height:100%}.bar span+span{box-shadow:inset 1px 0 0 var(--palette-white)}
 .empty-msg{margin:0;font-size:var(--text-sm);color:var(--color-text-secondary);padding:var(--space-snug) 0;border-top:1px solid var(--color-border-divider)}
 .jar-actions{display:flex;flex-wrap:wrap;gap:var(--space-tight) var(--space-comfortable);align-items:center}
 .jar-actions:empty{display:none}
@@ -328,7 +327,7 @@ section.block{padding:var(--space-section) 0}
 
 <header class="header on-dark">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="Fawha home"><span class="logo-mark" aria-hidden="true">f</span><span class="logo-word">FAWHA</span></a>
+    <a class="logo" href="#" aria-label="Fawha home"><svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="16.75" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M20.6 10.6c-.55-.32-1.2-.48-1.95-.48-2.1 0-3.35 1.4-3.35 3.75V26.2M12.6 16.1h6.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22.6" cy="24.6" r="1.75" fill="var(--color-logo-dot)"/></svg><span class="logo-word">FAWHA</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#build" data-mode="box">6-Jar Box</a><a href="#build" data-mode="big">Glass Jar</a><a href="#shop">Shop all</a><a href="#story">Our story</a><a href="#faq">Delivery</a>
     </nav>
@@ -467,7 +466,7 @@ section.block{padding:var(--space-section) 0}
 <footer class="footer">
   <div class="wrap">
     <div class="cols">
-      <div><a class="logo" href="#" style="color:var(--color-text-primary)"><span class="logo-mark" aria-hidden="true">f</span><span class="logo-word">FAWHA</span></a><p class="muted" style="max-width:22rem;margin-top:var(--space-comfortable)">Nuts, seeds, dates and dried fruit, weighed by hand in Dhaka.</p></div>
+      <div><a class="logo" href="#" style="color:var(--color-text-primary)"><svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="16.75" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M20.6 10.6c-.55-.32-1.2-.48-1.95-.48-2.1 0-3.35 1.4-3.35 3.75V26.2M12.6 16.1h6.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22.6" cy="24.6" r="1.75" fill="var(--color-logo-dot)"/></svg><span class="logo-word">FAWHA</span></a><p class="muted" style="max-width:22rem;margin-top:var(--space-comfortable)">Nuts, seeds, dates and dried fruit, weighed by hand in Dhaka.</p></div>
       <div><h3>Shop</h3><ul><li><a href="#build" data-mode="box">6-Jar Box</a></li><li><a href="#build" data-mode="big">Glass Jar</a></li><li><a href="#shop">Shop all</a></li></ul></div>
       <div><h3>Help</h3><ul><li><a href="#faq">Delivery and payment</a></li><li><a href="#">Track my order</a></li><li><a href="#">Contact</a></li></ul></div>
       <div><h3>Talk to us</h3><ul><li class="placeholder">01XXX-XXXXXX</li><li class="placeholder">WhatsApp</li><li>hello@fawha.com</li></ul></div>
@@ -497,7 +496,7 @@ const GLASS = [{ g: 250, label: '250g', pack: 30 }, { g: 500, label: '500g', pac
 const BOX_PACK = 100, FREE_AT = 1000, MIN_ORDER = 300, MAX_ORDER = 15000, LOW_STOCK_G = 1000;
 const ZONES = { dhaka: 60, out: 120 };
 const BASE = 'https://fawha.com/assets/';
-const COLORS = { 1: '#b8763f', 2: '#e2c58f', 3: '#5b2a1f', 12: '#d8a653', 9: '#8aa05a', 7: '#6f815d', 10: '#e48a2c', 8: '#b0503a', 4: '#c98a2b', 5: '#d8bd8a', 6: '#8f8a7d', 11: '#a8672f' };
+const SHADES = [1, .62, .38, .2, .12, .07];
 const P = [
   [1, 'Almond', 'Nuts', 'Premium whole almonds with a satisfying natural crunch.', 73, 11977, 1.2, 'almond', 'almond-piece'],
   [2, 'Cashew', 'Nuts', 'Creamy, buttery cashews for snack time and recipes.', 93, 9290, 1.55, 'cashew', 'cashew-piece'],
@@ -598,7 +597,7 @@ function drawJar() {
     : '<div class="glass-vis" aria-hidden="true"><div class="glass-lid"></div><div class="glass-body">' + (k.length ? fill(c, total, 36, 6, 24, 11) : '') + '</div></div>';
   $('jarTitle').textContent = box ? 'Jar ' + (S.sel + 1) + (c.name ? ' · ' + c.name : '') : 'Glass jar · ' + GLASS[S.size].label;
   $('jarMeta').textContent = total + 'g · ' + (k.length ? tk(cost(c, total)) + (k.length > 1 ? ' · mix of ' + k.length : ' · single') : 'empty');
-  $('jarBar').innerHTML = k.map(id => '<span style="width:' + (g[id] / total * 100) + '%;background:' + COLORS[id] + '"></span>').join('');
+  $('jarBar').innerHTML = k.map((id, n) => '<span style="width:' + (g[id] / total * 100) + '%;background:var(--color-accent-fill);opacity:' + SHADES[n] + '"></span>').join('');
   $('jarBar').style.display = k.length ? '' : 'none';
   $('contents').innerHTML = !k.length ? '<p class="empty-msg">Nothing in it yet. Pick from the ingredients.</p>' :
     k.map(id => '<div class="line"><img src="' + byId[id].img + '" alt=""><span class="nm"><b>' + byId[id].name + '</b><span class="num">' + g[id] + 'g · about ' + pieces(id, g[id]) + ' pieces</span></span>' +

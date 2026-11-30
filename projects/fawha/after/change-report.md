@@ -184,3 +184,8 @@ Sabbir clarified that "6 ta kore" means **a box of 6 jars**, not 6 per row. The 
 **Known limit:** the hero photo is Sabbir's 415px reference shot. It is sharp at the displayed size on a normal screen but soft on retina screens. **Fawha needs one high-resolution product photo (at least 1200px wide) before launch.**
 
 Tested at 1366 × 768, 768 × 1024 and 360 × 780: no horizontal scroll and no JavaScript errors. The full flow was run end to end: fill jar 1, Next, fill jar 2, Same in all empty jars, and the step 3 Add button shows ৳425.
+
+### v4.1 (2026-12-01): three colours and a new mark
+
+- **Colours cut from about 45 values to three families: ink, white and saffron** (see `../tokens.md`). Green, amber, blue, the forest logo green and the 12 per-ingredient bar colours are gone. Why: one accent means saffron always means "this matters" (the CTA, progress, what you selected), so the buyer is never asked to decode colour.
+- **New mark:** a fine ring with a lowercase f and a saffron dot, ink on light and white on the dark hero. It is also the favicon. It keeps the "f." from the live site, but it drops the forest-green tile that clashed with the new palette. **The client must approve the mark change.**

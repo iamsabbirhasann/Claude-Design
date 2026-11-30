@@ -16,6 +16,20 @@ tags: [fawha, design-tokens, design-system, rebrand]
 - **The food is the colour.** Twelve clear cups of nuts and dried fruit carry the colour, so the interface stays quiet around them.
 - **The logo stays as it is** (the forest "f" mark and the FAWHA wordmark). It is the one place the old forest green survives, held as a logo-only token.
 
+**v4 refinement (2026-12-01): three colours, new mark.** Sabbir asked for no more than three colours, because more confuse the buyer and make the design feel odd. The whole system now uses three colour families. Every grey is a tint of ink, and every warm tone is a tint of saffron.
+
+| Colour | Shades used | What it does |
+|---|---|---|
+| **Ink** `#141414` | 600 `#5a5853` (secondary text), 400 `#8c8880` (input borders), 200 `#e4e1da` (lines), 100 `#efede8` (sunken) | Text, primary buttons, selected states, the dark hero and the WhatsApp band |
+| **White** `#ffffff` | warm `#f7f6f3` (builder background, cards) | Every surface |
+| **Saffron** `#e3a21a` | 100 `#fbf4e2` (selected tile, guide line), 300 `#efc66a` (accent on dark), 800 `#7a5200` (accent text, warnings) | The one accent: the gold button, meters, step ticks, the mark's dot, the glass-jar lid, the mix bar |
+
+**Removed:** leaf green (success), amber (warning), blue (info) and the logo forest green, plus the 12 per-ingredient colours in the mix bar. Success is now shown with ink and a tick, warnings with saffron 800, and the mix bar with saffron in steps of strength (100%, 62%, 38% and lower).
+
+**Exception kept for later screens:** a red for form errors (checkout, OTP) only, never decoration. It does not appear on home.
+
+**New mark** (`after/assets/fawha-mark.svg`): a fine ring with a lowercase f and a saffron dot. It keeps the "f." of the live mark and replaces the forest-green tile, which clashed with ink and saffron. It also works as the favicon. **This revises the earlier "logo stays" decision, and the client must approve it before launch.**
+
 **v3 refinement (2026-12-01): minimal luxury.** These values override the block below; `after/01-home.html` is the reference implementation.
 
 | Token | Was | Now |
