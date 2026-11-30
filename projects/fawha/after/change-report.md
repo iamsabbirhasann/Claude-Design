@@ -1,0 +1,75 @@
+---
+created: 2026-12-01
+type: report
+status: draft
+tags: [fawha, change-report, before-after, case-study]
+---
+
+# Change report: what changed from fawha.com, and why it should sell more
+
+**Status:** page 01 (Home, with the builder) is designed and tested at 360px and 1440px. Pages 02 to 07 and the new screens follow once this direction is approved; their planned changes are listed below so the client can see the whole picture now.
+
+**How to read the "why":** each reason ties to a finding in `../before/site-analysis.md` (F1, F2 and so on). None of it is a promise. Each change has a number in the brief's success criteria, and whether it worked shows up there after launch.
+
+---
+
+## Page 01: Home (built: `01-home.html`)
+
+Compare: `../before/screenshots/desktop-01-home.jpg` with `screenshots/desktop-01-home.jpg`, and `mobile-01-home` with its pair.
+
+| # | Before | After | Why it should bring more orders |
+|---|---|---|---|
+| 1 | The hero is a slogan ("Make room for goodness") with two buttons. The builder sits on another page, two clicks away (F17) | **The hero is the builder.** The first screen asks you to pick a container and start filling | The thing that makes Fawha different is the first thing people touch. A Facebook visitor who would leave after one screen now leaves having already started a box |
+| 2 | The 12-jar box is never mentioned anywhere | **The 12-jar box leads**, shown as a real 4 × 3 box. The big jar is one tap away | The box is the giftable, photographable format, and it is a bigger basket by design (12 jars, not one). That attacks F1 (delivery fee larger than the basket) |
+| 3 | Each jar holds one mix; there is no way to do singles and mixes in one order | **Every small jar can hold one item or a mix** (tap one ingredient for a single, two to four for a mix). Copy to next jar and Fill empty jars like this make 12 jars fast | It matches how people actually buy: almonds for the desk, a mix for the parents, in one box and one delivery fee |
+| 4 | 12 ingredient rows in a long list, about 1,200px tall, with the jar left behind as you scroll (F18) | **All 12 ingredients on one compact grid** (4 × 3 on desktop, 3 × 4 on mobile). Nothing to scroll past | On desktop the whole builder, box, ingredients and total, fits in the first screen. On a phone the box and the full ingredient grid take about two screens instead of five |
+| 5 | Big jar: a 12-row stepper list. Over capacity, the button greys out with "reduce amounts" and no number (F19) | Tap to add 50g, then an editor with 44px −/+ buttons and 50g, 100g and 250g chips. The jar shows Mini, Midi or Full and says **"about 229g over the Full jar"**, with **Scale it down to fit** | The buyer is never stuck at a dead button. They know by how much they are over and can fix it in one tap |
+| 6 | The total and delivery appear only in the bag; delivery is a flat ৳80 (F1, F9) | **The total includes delivery from the first jar.** The zone is a choice (Dhaka ৳60, Outside ৳120), and a free-delivery bar shows "Add ৳414 more for free delivery" | The fee shock moves from the bag (where people leave) to the builder (where they can add one more thing). That is the core lever for a bigger basket |
+| 7 | On mobile the total is above the list, out of sight (F7) | **A sticky bottom bar** shows the total, the progress to free delivery, and Add to bag. It also explains a disabled button: "4 jars left", "Minimum order ৳300, add ৳163 more", "229g over the Full jar" | The buyer always knows the price and what is stopping them, without scrolling back up |
+| 8 | No minimum or maximum order (F2) | Minimum and maximum are enforced and explained at the moment they apply. Both are client settings | No more ৳0.73 almond orders carrying a ৳80 delivery. Very large orders go to WhatsApp instead of failing silently |
+| 9 | The contact phone is a placeholder, and there are no reviews (F3, F5) | **A trust row** right under the builder: phone and WhatsApp with hours, packed the same day, every payment method, a replacement promise. A reviews section is laid out, with **slots for real reviews only** | A first-time COD buyer decides whether the shop is real before paying. These four lines answer that question at the moment of doubt |
+| 10 | 5 quick starts are hidden inside the builder | **"Start from a favourite"** cards, and the same presets as chips under the builder. Each one loads into the jar you selected, or into the big jar | Undecided visitors get a one-tap start, then make it theirs |
+| 11 | "The Pantry Edit" shows 6 products with a + that adds 100g | **Singles by the pack:** 100g, 250g and 500g chips with the price on each (F14) | Shoppers think in packs, not grams. The price per pack removes the arithmetic |
+| 12 | Newsletter by email (F24) | **WhatsApp opt-in** for new picks and restock alerts | It reaches people where they already are. This is a hypothesis; measure the opt-in rate |
+| 13 | Delivery and payment terms appear nowhere on home | **A plain FAQ:** fees, the free threshold, every payment method, the prepay saving, jar size, "Do I need an account? No" | It answers the four questions people otherwise send by message before ordering |
+| 14 | Decorative glyphs (✦ ✧ ❋) read out by screen readers (F13); moss and clay text below AA contrast | Glyphs removed. Every text colour now meets AA (`../tokens.md`). Tap targets are at least 44px | Easier to read in daylight on a cheap screen, which is most of the audience |
+| 15 | "Admin" link in the public footer (F4) | Removed | Security |
+
+**Kept on purpose:** the paper, forest and clay palette, Playfair Display with DM Sans, the product photography, and the friendly tone. The brand was the strongest part of the old site.
+
+---
+
+## Planned for the other pages (not built yet)
+
+| Page | Main changes | Why |
+|---|---|---|
+| 02 Shop | Pack chips and the price per pack on every card; stock state; "Add to my box" | One-tap add, and people discover items to put in the box |
+| 03 Product | Description, origin, storage, nutrition, real reviews, pack chips, "goes well with" (F23) | Gives the buyer something to judge quality by, and raises the basket |
+| 04 Build Your Mix | Merged into Home; the old URL opens the home builder | One builder, not two |
+| 05 Bag | Card layout on mobile (F15), a real mix thumbnail (F8), zone fee, free-delivery bar, **one prepay line: "Pay with bKash or Nagad and save ৳20"** | Fewer exits at the bag; more prepaid orders, attacking the 7% failure rate |
+| 06 Checkout | Area picked from a list (F9), total pinned on mobile (F16), then the payment step | Fewer addresses that cannot be delivered to, and no surprise totals |
+| 07 Contact | Real phone and WhatsApp first, the form second | People in this market call or message; very few fill in forms |
+| New | Payment (all BD methods, 8 states), Confirmation with "save my details" (OTP), Sign in by phone OTP, Account with one-tap reorder, Order tracking, Admin panel | Repeat orders, prepay, and an admin team that packs faster |
+
+## Placeholders the client must replace before launch
+
+Each is marked with a dashed outline in `01-home.html`:
+
+- grams per small jar (50g)
+- box packing price (৳100)
+- free-delivery threshold (৳1,000)
+- minimum (৳300) and maximum (৳15,000) order
+- prepay saving (৳20)
+- replacement window (48 hours)
+- the phone and WhatsApp number
+- the reviews
+
+## How we will know it worked
+
+From `../brief-interrogated.md`, measured over the 3 months after launch:
+
+- delivery fee under 20% of the average order
+- average order value up 25%
+- failed orders down from 7% to 4%
+- 30% of orders prepaid
+- a first-time buyer on a phone builds a box and reaches payment without scrolling back to check the total (hallway test with five people)

@@ -69,7 +69,7 @@ Severity: **S1** loses orders or trust now. **S2** adds friction. **S3** polish.
 | # | Finding | Evidence | Why it matters |
 |---|---|---|---|
 | 7 | **On mobile the jar and total sit above the ingredient list.** | At 375px the Mix Studio card renders first; the 12 ingredient rows render below it. | When you add grams you cannot see the total or the fill without scrolling back up. The core feature loses its feedback loop on the most likely device. |
-| 8 | **The jar visual does not match the claim.** | Home promises "Real ingredient visuals". The jar renders one flat beige fill, and the bag thumbnail shows only almonds for a 4-ingredient mix. | The promise sets an expectation the screen does not meet. |
+| 8 | **Corrected 2026-12-01: the jar does show real ingredients.** The jar draws ingredient sprites and sizes itself in three tiers (Mini 250ml, Midi 600ml, Full 1000ml). The first pass saw a flat fill before the sprites loaded. What still holds: the bag thumbnail shows only almonds for a 4-ingredient mix. | `mix-builder.js` config; Sabbir's screenshot of a full jar | The jar is a strength, so it gets kept and moved forward. The bag needs a thumbnail of the actual mix. |
 | 9 | **Delivery is flat and city is free text.** | One ৳80 fee; "City / District" is a text input. | Inside Dhaka and outside Dhaka normally cost different amounts. Free text also lets addresses through that cannot be delivered to, and the shop finds out after dispatch. |
 | 10 | **Nothing happens after the order.** | No confirmation or tracking page was visible, and sign-in has no stated benefit. | Pantry staples are a repeat purchase. Without "reorder my mix" or saved mixes, every order starts from zero. |
 | 11 | **Honey inside a jar mix is confusing.** | Honey copy says "Add to a mix as a separate product", yet the builder lets you add honey grams to the jar. | It is unclear whether honey goes in the same jar as dry nuts. |
@@ -105,6 +105,35 @@ The visual layer is the least broken part. A re-skin would make a good portfolio
 3. **The mix builder on a phone:** a sticky jar and total bar, ingredients that show up in the jar, saved mixes and one-tap reorder.
 
 Payment (MFS) and the app question are scope decisions for the brief, not things to design by default.
+
+## 6b. Second pass: every page and section (2026-12-01)
+
+**Pages that exist:** Home, Shop, Product (×12), Build Your Mix, Our Story, Contact, Bag, Checkout, Sign in, Create account. `/account.php` redirects to Sign in. There is no orders page and no tracking page (`/orders.php` and `/track.php` return 404).
+
+| Page | Sections, in order |
+|---|---|
+| Home | Hero ("Make room for goodness", two CTAs) → benefit strip (4 items) → The Pantry Edit (6 products) → Mix promo ("One jar, endless combinations") → Shop by mood (3 categories) → Newsletter → Footer |
+| Shop | Page hero → search + category filter + 12 product cards → Footer |
+| Product | Detail only: image, name, price, grams stepper, Add to bag, 3 trust chips. No description, ingredients, storage, reviews or related products |
+| Build Your Mix | Page hero with 3 steps → ingredient list (search, category, 5 quick starts, 12 rows with steppers) + Mix Studio (jar, totals, add) → Footer |
+| Our Story | Hero → promise (3 points) → quote band → Footer |
+| Contact | Hero → contact details (email, placeholder phone, Dhaka) + message form → Footer |
+| Bag | Hero → line items table + order summary → Footer |
+| Checkout | Hero → delivery form (name, phone, email, address, city, note) + COD + summary → Footer |
+| Sign in / Create account | Email and password. Sign-up asks name, email, phone and password |
+
+**New findings from the second pass**
+
+| # | Finding | Evidence |
+|---|---|---|
+| 17 | The builder is a separate page, two clicks from home. The site's best feature is not where people land. | Home has only a promo band pointing to `/build_mix.php` |
+| 18 | The 12 ingredient rows stack into a long list (about 1,200px on desktop, much more at 375px), so you scroll past the jar to reach the lower items. | Sabbir's full-page screenshot |
+| 19 | Jar capacity is checked in ml, but the buyer sets grams. At 12 × 250g the CTA turns grey ("Over jar capacity, reduce amounts") without saying by how much, or offering the next jar size. | Screenshot: 3000g, about 4463ml, Full jar |
+| 20 | Packing is a flat ৳15 whatever the jar size, and there is no box option. | `packaging: 15` in the page config |
+| 21 | Accounts use email and password. That is a poor fit for buyers who identify by phone number, and it conflicts with the OTP decision in `engagement.md`. | Sign-in and sign-up forms |
+| 22 | Signed-in buyers get nothing extra: no order history, no tracking and no saved mixes. | `/account.php` redirects; orders and tracking return 404 |
+| 23 | The product page has no description, origin, storage advice, nutrition, reviews or "goes well with". A buyer has nothing to judge quality by except one photo. | `product.php?id=3` |
+| 24 | The home newsletter asks for an email, which this audience rarely checks. WhatsApp or Messenger opt-in fits their habits better. **(guess)** | Home newsletter band |
 
 ## 7. Step plan (adapted to this project)
 

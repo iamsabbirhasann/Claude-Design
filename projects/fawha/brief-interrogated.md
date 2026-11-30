@@ -100,17 +100,19 @@ The baselines come from the client. Where a number is missing, it is listed unde
 
 ---
 
+## Decisions added 2026-12-01 (Sabbir)
+
+- **The mix builder moves into the home hero.** A visitor can start building on the first screen, without visiting a second page.
+- **The builder fits without a long list.** All 12 ingredients are visible and adjustable at once, as a compact grid with tap-to-add and pack chips, instead of 12 stacked rows. The jar and total stay in view.
+- **The 12-jar box leads on home.** Its small jars hold single items, mixes, or both, chosen jar by jar.
+- **The prepay incentive is one line in the bag.** There is no badge elsewhere.
+- **Brief scope:** every page and section of fawha.com gets redesigned (see `before/site-analysis.md` section 6b for the full inventory). The finished work comes with a change report saying what changed and why it should bring in more customers.
+
 ## Three calls only Sabbir can make
 
-My suggested answer is given for each; the call is yours.
-
-1. **Does the 12-jar box or the big jar lead on the home page?**
-   Suggestion: the 12-jar box leads, because it is the giftable, photographable format the site hides today, and it lifts the basket by design.
-   Confidence: guess.
-2. **How visible is the prepay incentive?** Is it a line at payment, or a badge from the bag onward?
-   Suggestion: a line in the bag ("Pay with bKash, save ৳20") and preselection at payment. A badge everywhere starts to read as a discount shop, which works against the premium brand.
-   Confidence: guess.
-3. **Does the admin panel use the same visual language as the storefront?**
+1. ~~Box or big jar first on home~~ Decided: the 12-jar box.
+2. ~~Prepay incentive visibility~~ Decided: one line in the bag.
+3. **Does the admin panel use the same visual language as the storefront?** (still open)
    Suggestion: the same tokens, but a denser layout and no serif display type in tables. Staff need speed, not mood.
    Confidence: confident.
 
