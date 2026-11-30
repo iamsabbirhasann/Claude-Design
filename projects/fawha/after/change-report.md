@@ -71,6 +71,43 @@ Sabbir chose to retire the old visual brand and start fresh. The top bar is gone
 
 **Kept on purpose:** the logo, the product photography of each ingredient, and the friendly tone of voice.
 
+### v3 (2026-12-01): everything the redesign had missed, plus minimal luxury and responsive fixes
+
+Sabbir pointed out that the live shop holds more than v2 showed. A second read of the live data (the builder's product feed, `mix-builder.js` and the shop cards) found **12 things v2 had dropped or got wrong**. All are fixed in v3:
+
+| # | Missed in v2 | Fixed in v3 |
+|---|---|---|
+| 1 | The home shop section showed 6 of the 12 products | **Shop all twelve**, with category filters (Nuts, Seeds, Dates, Dried Fruits, Honey) |
+| 2 | Product descriptions were dropped | Every card carries the live description |
+| 3 | Names were shortened ("Apricot", "Sunflower") | The live names are used ("Dried Apricot", "Sunflower Seed") |
+| 4 | Categories were missing from the builder | Category filter chips above the ingredient grid |
+| 5 | **A "low stock" label on Pistachio was invented** (4,974g in stock) | Removed. Low stock now comes from the real stock figure below a threshold (1,000g, a placeholder), and no product is under it today |
+| 6 | The live piece estimate ("≈ 208 pieces") was dropped | Back in the contents list: "20g · 40% · about 17 pieces", from each product's real piece weight |
+| 7 | The jars were drawn with the whole-pile product photos | They now use the live site's **single-piece sprites** (`/assets/sprites/*-piece.png`), so a jar looks like loose nuts in a cup |
+| 8 | The preset descriptions were dropped | Kept as hints on each preset |
+| 9 | The Our Story content had gone from home | A short story band: "Goodness, by the handful." |
+| 10 | Product cards did not link to a product page | Image and name link to the product page (page 03, next) |
+| 11 | The "checked again before confirming" reassurance was dropped | Back under the summary |
+| 12 | Tablet widths were broken. At about 960px the box went one column wide and each cup became huge (Sabbir's screenshot) | Fixed. See the layout below |
+
+**6 jars per row.** The box is now 6 × 2 at every width, so it stays compact: about 250px tall at 1024px, 224px at 768px, and 114px at 360px. On phones under 560px, the label under each jar is hidden and the selected jar's contents appear in the panel below.
+
+**Responsive layout, tested at 360, 768, 1024 and 1440px with no horizontal scroll:**
+
+| Width | Builder | Ingredients | Shop |
+|---|---|---|---|
+| Under 760px | One column; sticky total bar | 3 per row | 2 per row |
+| 760 to 1079px | One column; sticky total bar | 4 per row | 3 per row |
+| 1080px and up | Box and ingredients on the left, sticky summary on the right | 6 per row (matching the 6 jars) | 4 per row |
+
+**Minimal luxury finish:**
+- **Type.** Manrope drops from 800 to 600 with tighter tracking, and the body copy is lighter. Small-caps eyebrows (22% tracking) open each section with a fine saffron rule.
+- **Buttons.** Uppercase, letter-spaced, with near-square corners (4px). Cards are 6px.
+- **Accent.** The saffron highlight bar on the headline is gone. Saffron now appears only as hairlines, dots and meters.
+- **Surfaces.** Thin 1px borders, generous section spacing (64 to 96px), and no card shadows.
+- **Trust.** Trust points sit in a ruled band, and reviews are set as large quotes.
+- **Footer.** It moves from a heavy dark block to a light, ruled one.
+
 ---
 
 ## Planned for the other pages (not built yet)

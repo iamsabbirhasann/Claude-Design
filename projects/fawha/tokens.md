@@ -16,6 +16,23 @@ tags: [fawha, design-tokens, design-system, rebrand]
 - **The food is the colour.** Twelve clear cups of nuts and dried fruit carry the colour, so the interface stays quiet around them.
 - **The logo stays as it is** (the forest "f" mark and the FAWHA wordmark). It is the one place the old forest green survives, held as a logo-only token.
 
+**v3 refinement (2026-12-01): minimal luxury.** These values override the block below; `after/01-home.html` is the reference implementation.
+
+| Token | Was | Now |
+|---|---|---|
+| `--weight-display` | 800 | **600** |
+| `--tracking-display` | -0.03em | **-0.035em** |
+| `--tracking-eyebrow` | 0.08em | **0.22em** (11px small caps with a saffron rule) |
+| `--radius-control` | 8px | **4px** |
+| `--radius-card` | 12px | **6px** |
+| `--radius-sheet` | 20px | **16px** |
+| `--space-section` | 48px | **64px** |
+| `--space-spacious` | 72px | **96px** |
+| `--text-4xl` | 60px | **64px** |
+| `--color-text-link` | saffron 800 | **ink 900, underlined** |
+| Buttons | sentence case | **uppercase, 0.06em tracking, 14px** |
+| Body | Inter 400 | Inter 400, with **300 for lead paragraphs** |
+
 ## The one rule
 
 **Name by purpose, never by value.** `--color-action`, not `--color-black`. There are two layers:
