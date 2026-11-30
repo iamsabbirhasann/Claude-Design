@@ -1,231 +1,190 @@
 ---
 created: 2026-12-01
+updated: 2026-12-01
 type: reference
 status: draft
-tags: [fawha, design-tokens, design-system]
+tags: [fawha, design-tokens, design-system, rebrand]
 ---
 
-# Tokens: Fawha
+# Tokens: Fawha, "Clean Pantry"
 
 **What this file is for:** the named values every Fawha screen is made of, storefront and admin. Figma variables and the CSS both come from this file, and when the two disagree, this file wins.
 
-**Starting point:** the live site already has a token set (`:root` on fawha.com, read on 2026-12-01). It is **documented here, then evolved, not replaced.** Every change is listed under "What changed from the live site", with the reason.
+**Direction (decided by Sabbir, 2026-12-01):** a new brand, **Clean Pantry**. The old cream, forest and clay palette and the Playfair Display type are retired.
+
+- Minimal premium: white space, ink-black type, and one warm accent (saffron).
+- **The food is the colour.** Twelve clear cups of nuts and dried fruit carry the colour, so the interface stays quiet around them.
+- **The logo stays as it is** (the forest "f" mark and the FAWHA wordmark). It is the one place the old forest green survives, held as a logo-only token.
 
 ## The one rule
 
-**Name by purpose, never by value.** `--color-action`, not `--color-forest`. There are two layers:
+**Name by purpose, never by value.** `--color-action`, not `--color-black`. There are two layers:
 
-- **Primitives** (`--palette-*`) hold the raw brand values. **Components never use them.**
-- **Semantic tokens** (`--color-*`, `--space-*`, and the rest) point at primitives. Components use only these. Dark mode and the admin's density override semantic tokens only.
+- **Primitives** (`--palette-*`) hold the raw values. **Components never use them.**
+- **Semantic tokens** point at primitives. Dark mode and the admin's density override semantic tokens only.
 
 ## Screen inventory the tokens serve
 
-These are from `brief-interrogated.md`. The full journey and hierarchy come in `/information-architecture`.
-
 | Surface | Screens | Density |
 |---|---|---|
-| Storefront, 360px to 1440px | Home, Shop, Product, Build Your Mix (container choice, 12-jar box, big jar), Bag, Checkout, Payment, Payment states, Order confirmation, Save details (OTP), Sign in (OTP), Account (orders, saved mixes, addresses), Tracking, Contact | Comfortable |
-| Admin, 1440px | Dashboard, Orders, Order detail, Packing list, Inventory, Customers, Payments, Settings (zones, limits, threshold), Reviews, Staff | Compact |
+| Storefront, 360px to 1440px | Home (hero and builder), Shop, Product, Bag, Checkout, Payment and its states, Confirmation, Save details (OTP), Sign in (OTP), Account, Tracking, Contact | Comfortable |
+| Admin, 1440px | Dashboard, Orders, Order detail, Packing list, Inventory, Customers, Payments, Settings, Reviews, Staff | Compact |
 
-## What changed from the live site
+## Why these values
 
-| Live value | Problem | New token |
-|---|---|---|
-| `--moss #6f815d` used for small eyebrow labels | 4.15:1 on paper and 3.84:1 on cream. Fails AA for small text | `--palette-moss-700 #56684a` for text (5.95:1). Plain moss is kept for decoration only |
-| `--clay #c7774c` used for italic headline words and links | 3.35:1 on paper. Passes only for text 24px and larger | `--palette-clay-700 #a95a32` for links and small text (4.92:1). Clay stays for display text 24px and up |
-| `--muted #74766b` for secondary text | 4.54:1 on paper, but 4.21:1 on cream. Fails on cream cards | `--palette-ink-500 #5f6157` (6.2:1 paper, 5.73:1 cream) |
-| `--gold #d8a653` | 2.17:1 on paper. Unusable as text on light backgrounds | Kept only on forest backgrounds (5.38:1), for example the top bar and badges |
-| `--line #e5e0d5` for input borders | 1.29:1. A field border must reach 3:1 (WCAG 1.4.11) | `--color-border-input #8f8a7d` (3.39:1). `--line` stays for dividers only |
-| Body text 15px | Small for in-app browsers on a mid-range Android | Base raised to 16px |
-| One `--radius: 22px` for everything | Inputs, cards and sheets all get the same radius | A four-step radius scale |
-| No feedback colours | Payment errors and stock warnings have no colour to use | Error, warning, success and info, each at least 5.8:1 on paper |
+| Decision | Reason |
+|---|---|
+| White and a warm off-white (`#F6F5F2`) as the only surfaces | Clear cups and glass jars photograph best on white, and white reads as clean and food-safe |
+| Ink `#141414` for the primary button | 18.4:1 against white. Black buttons read as premium, and they never compete with the colour of the food |
+| Saffron `#E3A21A` as the single accent, used as a **fill only** | It is the warm colour of dates, honey and apricots. At 2.2:1 on white it fails as text, so it only ever sits behind ink text (8.3:1): badges, the free-delivery meter, selected highlights |
+| Saffron 800 `#7A5200` for accent text and links | 6.9:1 on white |
+| Leaf `#2F6B4F` for success and trust | Free delivery unlocked, in stock, paid. 6.3:1 |
+| Manrope 800 for headlines, Inter for everything else | Geometric, modern and clean at large sizes. Inter has tabular figures for prices and grams, and stays legible at 12px in admin tables. Both are free on Google Fonts |
+| Radius 12px for cards, 8px for controls | Softer than sharp, tighter than the old 22px. It reads as precise, not bubbly |
+| One shadow, used only for the mobile sheet | Minimal: flat surfaces divided by 1px lines |
 
 ## Tokens
 
 ```css
-/* PRIMITIVES. The live brand palette plus AA-safe shades.
-   Never referenced by components; only semantic tokens point here. */
+/* PRIMITIVES. Never referenced by components. */
 :root {
-  --palette-paper:      #fffdf8;
-  --palette-cream:      #f7f4ed;
-  --palette-sand:       #eae2d4;
-  --palette-line:       #e5e0d5;
-  --palette-soft-green: #eaf0e5;
-  --palette-ink-900:    #1f2a20;
-  --palette-ink-500:    #5f6157;
-  --palette-ink-400:    #8f8a7d;
-  --palette-forest-900: #213d2a;
-  --palette-forest-700: #2d5038;
-  --palette-moss-500:   #6f815d;   /* decoration only: 4.15:1 */
-  --palette-moss-700:   #56684a;   /* text: 5.95:1 */
-  --palette-clay-500:   #c7774c;   /* display text 24px+ only: 3.35:1 */
-  --palette-clay-700:   #a95a32;   /* links and small text: 4.92:1 */
-  --palette-gold-500:   #d8a653;   /* on forest only: 5.38:1 */
+  --palette-white:      #ffffff;
+  --palette-canvas:     #f6f5f2;
+  --palette-stone-100:  #edebe6;
+  --palette-stone-200:  #e6e3dd;
+  --palette-ink-900:    #141414;
+  --palette-ink-600:    #5a5853;   /* 7.11:1 on white */
+  --palette-ink-400:    #8c8880;   /* 3.53:1, borders only */
+  --palette-saffron-100:#fcf3dc;
+  --palette-saffron-500:#e3a21a;   /* fill only: 2.22:1 on white */
+  --palette-saffron-800:#7a5200;   /* text: 6.92:1 */
+  --palette-leaf-100:   #e6f0ea;
+  --palette-leaf-700:   #2f6b4f;   /* 6.29:1 */
   --palette-red-700:    #b3261e;
-  --palette-green-700:  #2e6b3c;
   --palette-amber-800:  #8a5a00;
   --palette-blue-700:   #2f5d7c;
+  --palette-logo-forest:#213d2a;   /* logo only */
 }
 
-/* COLOR. Semantic roles. Ratios are against --color-background.
-   Dark mode and the admin override this layer only. */
+/* COLOR. Semantic roles. Ratios against --color-background (white). */
 :root {
-  /* surfaces */
-  --color-background:        var(--palette-paper);
-  --color-surface:           var(--palette-cream);       /* cards, the summary panel */
-  --color-surface-sunken:    var(--palette-sand);        /* product image wells */
-  --color-surface-brand:     var(--palette-forest-900);  /* top bar, footer */
-  --color-surface-highlight: var(--palette-soft-green);  /* selected jar, threshold reached */
+  --color-background:        var(--palette-white);
+  --color-surface:           var(--palette-canvas);     /* hero band, summary panel */
+  --color-surface-sunken:    var(--palette-stone-100);  /* the box tray, image wells */
+  --color-surface-highlight: var(--palette-saffron-100);/* selected jar, selected tile */
+  --color-surface-success:   var(--palette-leaf-100);
+  --color-surface-brand:     var(--palette-ink-900);    /* footer, WhatsApp band */
 
-  /* text */
-  --color-text-primary:   var(--palette-ink-900);     /* 14.65:1 */
-  --color-text-secondary: var(--palette-ink-500);     /* 6.2:1 */
-  --color-text-eyebrow:   var(--palette-moss-700);    /* 5.95:1 */
-  --color-text-accent:    var(--palette-clay-500);    /* display 24px+ only */
-  --color-text-link:      var(--palette-clay-700);    /* 4.92:1 */
-  --color-text-on-brand:  var(--palette-paper);       /* 11.7:1 on forest */
-  --color-text-on-brand-accent: var(--palette-gold-500);
+  --color-text-primary:   var(--palette-ink-900);       /* 18.42:1 */
+  --color-text-secondary: var(--palette-ink-600);       /* 7.11:1 */
+  --color-text-eyebrow:   var(--palette-ink-600);
+  --color-text-accent:    var(--palette-saffron-800);   /* 6.92:1 */
+  --color-text-link:      var(--palette-saffron-800);
+  --color-text-on-brand:  var(--palette-white);
+  --color-text-on-brand-accent: var(--palette-saffron-500); /* on ink: 8.3:1 */
 
-  /* action */
-  --color-action:         var(--palette-forest-900);  /* primary button fill */
-  --color-action-hover:   var(--palette-forest-700);
-  --color-action-text:    var(--palette-paper);
-  --color-action-secondary-border: var(--palette-forest-900);
+  --color-action:         var(--palette-ink-900);       /* primary button */
+  --color-action-hover:   #2b2b2a;
+  --color-action-text:    var(--palette-white);
+  --color-accent-fill:    var(--palette-saffron-500);   /* badges, meters, ticks */
+  --color-accent-fill-text: var(--palette-ink-900);     /* 8.29:1 on saffron */
 
-  /* borders */
-  --color-border-divider: var(--palette-line);        /* decorative only */
-  --color-border-input:   var(--palette-ink-400);     /* 3.39:1, WCAG 1.4.11 */
-  --color-border-focus:   var(--palette-clay-700);
+  --color-border-divider: var(--palette-stone-200);     /* decorative */
+  --color-border-input:   var(--palette-ink-400);       /* 3.53:1, WCAG 1.4.11 */
+  --color-border-selected:var(--palette-ink-900);
+  --color-border-focus:   var(--palette-saffron-800);
 
-  /* feedback: payment states, stock, order limits */
-  --color-error:   var(--palette-red-700);     /* 6.43:1 */
-  --color-warning: var(--palette-amber-800);   /* 5.83:1 */
-  --color-success: var(--palette-green-700);   /* 6.29:1 */
-  --color-info:    var(--palette-blue-700);    /* 6.94:1 */
-  --color-destructive: var(--palette-red-700);
+  --color-error:   var(--palette-red-700);     /* 6.54:1 */
+  --color-warning: var(--palette-amber-800);   /* 5.93:1 */
+  --color-success: var(--palette-leaf-700);    /* 6.29:1 */
+  --color-info:    var(--palette-blue-700);    /* 7.05:1 */
+  --color-logo:    var(--palette-logo-forest);
 }
 
-/* TYPOGRAPHY. Playfair Display carries the brand at display sizes; DM Sans
-   does all the work. Serif never goes below 24px, and never in admin tables. */
+/* TYPOGRAPHY. Manrope carries the brand at 24px and up; Inter does all the work. */
 :root {
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-body:    "DM Sans", Arial, sans-serif;
-  --font-numeric: "DM Sans", Arial, sans-serif;  /* with tabular-nums, for prices and grams */
+  --font-display: "Manrope", "Inter", Arial, sans-serif;
+  --font-body:    "Inter", Arial, sans-serif;
 
-  --text-xs:   0.75rem;   /* 12px: legal, admin table meta */
-  --text-sm:   0.875rem;  /* 14px: eyebrow, helper text */
+  --text-xs:   0.75rem;   /* 12px: admin meta, legal */
+  --text-sm:   0.875rem;  /* 14px: helper, eyebrow */
   --text-base: 1rem;      /* 16px: body, inputs */
-  --text-lg:   1.125rem;  /* 18px: price on a card */
-  --text-xl:   1.5rem;    /* 24px: section heading, the smallest serif */
-  --text-2xl:  2rem;      /* 32px: page title on mobile */
-  --text-3xl:  2.75rem;   /* 44px: hero on mobile */
-  --text-4xl:  4rem;      /* 64px: hero on desktop */
+  --text-lg:   1.125rem;  /* 18px: card price, panel titles */
+  --text-xl:   1.5rem;    /* 24px: section heading */
+  --text-2xl:  2rem;      /* 32px: page title mobile */
+  --text-3xl:  2.5rem;    /* 40px: hero mobile */
+  --text-4xl:  3.75rem;   /* 60px: hero desktop */
 
-  --weight-regular:  400;
-  --weight-medium:   500;
-  --weight-semibold: 600;
-  --weight-bold:     700;
-
-  --leading-tight:   1.1;   /* display */
-  --leading-normal:  1.5;   /* body */
-  --leading-relaxed: 1.65;  /* long reading: story, policy */
-
-  --tracking-eyebrow: 0.12em;
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700; --weight-display: 800;
+  --leading-tight: 1.05; --leading-normal: 1.5; --leading-relaxed: 1.65;
+  --tracking-display: -0.03em;   /* Manrope at size wants tightening */
+  --tracking-eyebrow: 0.08em;
 }
 
-/* SPACING. 4px base. Names say how a gap feels, so the admin can tighten
-   "comfortable" without renaming anything. */
+/* SPACING. 4px base, unchanged: the rhythm was right, the brand was not. */
 :root {
-  --space-hairline:    0.25rem;  /* 4px:  icon to label */
-  --space-tight:       0.5rem;   /* 8px:  stepper parts, chip gap */
-  --space-snug:        0.75rem;  /* 12px: label to field */
-  --space-comfortable: 1rem;     /* 16px: card padding on mobile, page gutter */
-  --space-roomy:       1.5rem;   /* 24px: between fields, card padding on desktop */
-  --space-section-sm:  2rem;     /* 32px: between blocks on mobile */
-  --space-section:     3rem;     /* 48px: between page sections */
-  --space-spacious:    4rem;     /* 64px: hero and section breaks on desktop */
-
-  --size-touch-min: 2.75rem;     /* 44px: every tap target */
-  --size-sticky-bar: 4.5rem;     /* 72px: mix studio total bar on mobile */
+  --space-hairline: 0.25rem; --space-tight: 0.5rem; --space-snug: 0.75rem; --space-comfortable: 1rem;
+  --space-roomy: 1.5rem; --space-section-sm: 2rem; --space-section: 3rem; --space-spacious: 4.5rem;
+  --size-touch-min: 2.75rem; --size-sticky-bar: 4.5rem;
 }
 
-/* RADIUS. Four steps. The live 22px survives as the card radius. */
+/* RADIUS. Tighter than before: precise, not bubbly. */
 :root {
-  --radius-control: 0.625rem;  /* 10px: input, button, stepper */
-  --radius-card:    1.375rem;  /* 22px: product card, summary panel */
-  --radius-sheet:   1.75rem;   /* 28px: bottom sheet, modal */
-  --radius-full:    999px;     /* chip, badge, jar count */
+  --radius-control: 0.5rem;   /* 8px: input, button, chip-rect */
+  --radius-card:    0.75rem;  /* 12px: cards, panels, cups */
+  --radius-sheet:   1.25rem;  /* 20px: bottom sheet */
+  --radius-full:    999px;    /* pill chips, badges */
 }
 
-/* ELEVATION. One shadow from the live site, one for sheets. No stacked shadows. */
+/* ELEVATION. Flat by default; one shadow for the mobile sheet. */
 :root {
-  --shadow-card:  0 20px 60px rgba(41, 51, 36, 0.08);
-  --shadow-sheet: 0 -8px 32px rgba(41, 51, 36, 0.14);
+  --shadow-sheet: 0 -6px 24px rgba(20, 20, 20, 0.10);
   --focus-ring:   0 0 0 3px var(--color-border-focus);
 }
 
-/* MOTION. The slow end is 320ms because the jar fill has to keep up on a
-   mid-range Android in an in-app browser: transform and opacity only, never
-   height or layout. Anything slower reads as lag on that device, not polish. */
+/* MOTION. Unchanged: 320ms is the ceiling a mid-range Android keeps up with. */
 :root {
-  --duration-fast:    120ms;  /* button press, checkbox */
-  --duration-default: 200ms;  /* stepper value, chip select */
-  --duration-slow:    320ms;  /* jar fill, sheet in, delivery bar */
+  --duration-fast: 120ms; --duration-default: 200ms; --duration-slow: 320ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --duration-fast: 0ms; --duration-default: 0ms; --duration-slow: 0ms; }
 }
 
-/* ADMIN DENSITY. Same tokens, tighter values. Scoped to the admin shell. */
+/* ADMIN DENSITY */
 [data-surface="admin"] {
-  --space-comfortable: 0.75rem;
-  --space-roomy:       1rem;
-  --space-section:     2rem;
-  --radius-card:       0.75rem;
-  --text-base:         0.875rem;
-  --size-touch-min:    2.25rem;   /* mouse-first desktop */
+  --space-comfortable: 0.75rem; --space-roomy: 1rem; --space-section: 2rem;
+  --text-base: 0.875rem; --size-touch-min: 2.25rem;
 }
 
-/* DARK MODE. Values only, no component changes. Ratios are against the new background. */
+/* DARK MODE. Values only. Ratios against #121212. */
 :root[data-theme="dark"] {
-  --color-background:        #141a15;
-  --color-surface:           #1c241d;
-  --color-surface-sunken:    #232d24;
-  --color-surface-brand:     #0e130f;
-  --color-surface-highlight: #24331f;
-  --color-text-primary:      #f3efe4;   /* 15.38:1 */
-  --color-text-secondary:    #b8bcad;   /* 9.12:1 */
-  --color-text-eyebrow:      #94a882;   /* 6.89:1 */
-  --color-text-accent:       #e09a72;
-  --color-text-link:         #e09a72;   /* 7.6:1 */
-  --color-action:            #a8c79a;
-  --color-action-hover:      #bcd6af;
-  --color-action-text:       #141a15;   /* 9.51:1 on action */
-  --color-border-divider:    #2c372d;
-  --color-border-input:      #6f7a6c;
-  --color-error:             #f2a49b;
-  --color-warning:           #e8c06a;
-  --color-success:           #8fcf9c;
-  --color-info:              #9cc3e0;
+  --color-background: #121212; --color-surface: #1c1c1b; --color-surface-sunken: #262624;
+  --color-surface-highlight: #3a2f12; --color-surface-success: #18291f; --color-surface-brand: #000000;
+  --color-text-primary: #f3f1ec;    /* 16.6:1 */
+  --color-text-secondary: #b5b2ab;  /* 8.85:1 */
+  --color-text-eyebrow: #b5b2ab;
+  --color-text-accent: #f0b429; --color-text-link: #f0b429;  /* 10.05:1 */
+  --color-action: #f3f1ec; --color-action-hover: #ffffff; --color-action-text: #121212;
+  --color-accent-fill: #f0b429; --color-accent-fill-text: #121212;
+  --color-border-divider: #2c2c2a; --color-border-input: #6e6b65; --color-border-selected: #f3f1ec;
+  --color-error: #f2a49b; --color-warning: #e8c06a; --color-success: #7cc39b; --color-info: #9cc3e0;
 }
 ```
 
 ## Components the tokens must cover
 
-This is the list the Figma build makes. Every component uses semantic tokens only.
-
 | Group | Components | States |
 |---|---|---|
-| Actions | Button (primary, secondary, text), Icon button | default, hover, pressed, focus, disabled, loading |
-| Inputs | Text field, Phone field (+880), Area select, OTP input (6 digits), Gram stepper with pack chips | default, focus, filled, error, disabled |
-| Commerce | Product card, Price (per 100g and total), Jar slot (empty, single, mix), 12-jar box grid, Big-jar size picker, Delivery progress bar, Sticky mix bar, Bag line item | in stock, low stock, out of stock, selected |
-| Payment | Method tile (COD, bKash, Nagad, Rocket, Upay, card, bank), Prepay incentive line, Payment state panel | selected, unavailable, pending, success, failed |
-| Trust | Phone/WhatsApp contact row, Review card, Return rule note, Delivery date line | |
-| Feedback | Inline alert (error, warning, success, info), Order limit message, Empty state | |
-| Navigation | Top bar, Header, Mobile menu, Breadcrumb, Account tabs, Footer | |
-| Admin | Sidebar, Data table row, Status pill, Filter bar, Stat tile, Packing list row, Settings field group | |
+| Actions | Button (primary ink, secondary outline, text), Icon button | default, hover, pressed, focus, disabled, loading |
+| Inputs | Text field, Phone field (+880), Area select, OTP input (6 digits), Share stepper (−, 1× to 6×, +) | default, focus, filled, error, disabled |
+| Commerce | Format card (photo), Product card with pack chips, Ingredient tile, Cup slot (empty, single, mix), 12-cup box, Glass jar with size chips, Contents editor with share bar, Delivery meter, Sticky total bar, Bag line item | selected, full, low stock, unavailable |
+| Payment | Method tile (COD, bKash, Nagad, Rocket, Upay, card, bank), Prepay line, Payment state panel | selected, pending, success, failed |
+| Trust | Contact row (phone and WhatsApp), Review card, Return note, Delivery date line | |
+| Feedback | Inline notice (error, warning, success, info), Order-limit message, Empty state | |
+| Navigation | Header, Mobile menu, Breadcrumb, Account tabs, Footer | |
+| Admin | Sidebar, Data table row, Status pill, Filter bar, Stat tile, Packing list row, Settings group | |
 
 ## Proof it is wired
 
-Nothing is wired yet. This section gets filled when the Figma variables exist (each token bound to at least one component) and when `after/` screens import this `:root` block. **A token nothing is bound to is a note, not a token.**
+`after/01-home.html` uses only these semantic tokens. Figma variables are not created yet; that waits for Sabbir's go-ahead.

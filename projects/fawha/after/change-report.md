@@ -56,7 +56,20 @@ Sabbir reviewed v1 (`screenshots/desktop-01-home-v1-review.png`) and confirmed t
 | Honey could go into a 50g dry cup (F11) | Liquid honey in a cup of dry nuts makes a sticky mess, and the live copy already says honey is separate | Honey is **glass jar only**. Decided by Sabbir, 2026-12-01 |
 | The slot drawing was a generic jar | It did not match the real product | Slots are drawn as clear cups with a lid line, and the glass jar has a gold lid, matching the reference photos |
 
-**Kept on purpose:** the paper, forest and clay palette, Playfair Display with DM Sans, the product photography, and the friendly tone. The brand was the strongest part of the old site.
+### New brand: Clean Pantry (2026-12-01)
+
+Sabbir chose to retire the old visual brand and start fresh. The top bar is gone, so the page opens straight on the header and the hero.
+
+| Before (live site) | After | Why |
+|---|---|---|
+| Cream and paper backgrounds, forest green buttons, clay accents | White and warm off-white surfaces, **ink-black** primary buttons, **saffron** as the only accent (badges, meters, the headline highlight, the selected state) | Twelve clear cups of nuts and fruit are already colourful. A quiet interface lets the food be the colour, and white reads as clean and food-safe |
+| Playfair Display serif with DM Sans | **Manrope 800** headlines with **Inter** body | Modern, minimal and premium at large sizes. Inter's tabular figures keep prices and grams aligned |
+| 22px rounded cards everywhere | 12px cards, 8px controls | Precise rather than bubbly |
+| Shadows on cards | Flat surfaces with 1px lines; one shadow, for the mobile sheet only | Less visual noise on a small screen |
+| Moss and clay text below AA contrast | Every text colour at least 5.9:1; saffron is never used as text | Readable in daylight on a cheap phone |
+| Logo: forest "f" mark and FAWHA wordmark | **Unchanged**, by decision | The logo is the client's; it is the one place the forest green stays |
+
+**Kept on purpose:** the logo, the product photography of each ingredient, and the friendly tone of voice.
 
 ---
 

@@ -44,7 +44,12 @@ Why now: the client is adding every Bangladeshi payment method, buyer accounts a
 
 **Reference:** Sweetgreen's custom-bowl builder. It prices every ingredient live as you add it, and it lets you save and reorder a bowl you built. That is the feeling of control and the repeat path Fawha's builder is missing.
 
-**Direction:** evolve the existing brand (paper, forest, clay, Playfair Display with DM Sans), do not replace it. Remove the decorative glyphs. Bring in real product photography of the jar and the box. Fix the colours that fail contrast (moss and clay on paper, see `tokens.md`).
+**Direction (revised 2026-12-01 by Sabbir):** ~~evolve the existing brand~~ **New brand, "Clean Pantry."**
+- White space and ink-black type, with saffron as the single accent and Manrope with Inter as the type pair.
+- The food carries the colour.
+- The old cream, forest and clay palette and Playfair Display are retired.
+- **The logo stays as it is.**
+- Real photography of the clear cups and the glass jar. No decorative glyphs. The full system is in `tokens.md`.
 
 ## 4. Functional requirements
 
