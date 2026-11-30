@@ -81,6 +81,8 @@ Severity: **S1** loses orders or trust now. **S2** adds friction. **S3** polish.
 | 12 | English only. | For BD parents and older buyers, Bangla labels at checkout raise completion. Flagged as a hypothesis to test. |
 | 13 | Decorative glyphs (✦ ✧ ❋ ♧ ⌂) are read out as text by screen readers. | The page text dump lists them inline. |
 | 14 | No pack-size shortcuts on product pages (250g, 500g, 1kg). | Shoppers think in packs; a raw grams field makes them do arithmetic. |
+| 15 | On mobile the bag keeps its 3-column desktop table. | At 375px, "Weight / Details" wraps onto two lines and the mix recipe is squeezed into a narrow column (`screenshots/mobile-03-bag.jpg`). |
+| 16 | On mobile the checkout total and the Place order button sit far below the fold. | At 375px the first screen shows only name, phone and email (`screenshots/mobile-04-checkout.jpg`). The buyer fills six fields before seeing what they will pay. |
 
 ## 5. Questions only the client can answer
 
