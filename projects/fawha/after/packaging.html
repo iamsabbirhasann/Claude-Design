@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fawha Packaging</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- ds:start -->
+<style>
+/* =====================================================================
+   FAWHA DESIGN SYSTEM · Clean Pantry · v1.0 (2026-12-01)
+   Single source of truth for every Fawha screen (rule 47: one design system).
+   Pages carry an inlined copy between the ds:start / ds:end markers;
+   run `python build-ds.py` after editing this file to sync them.
+   Layers: 1 primitives -> 2 semantic tokens -> 3 base -> 4 layout -> 5 components.
+   Components use semantic tokens only. No raw hex or px below layer 2.
+   ===================================================================== */
+
+/* 1. PRIMITIVES: three colour families only (ink, white, saffron) */
+:root{
+  --ink-900:#141414;--ink-700:#2a2a2a;--ink-600:#5a5853;--ink-400:#8c8880;--ink-200:#e4e1da;--ink-100:#efede8;
+  --white:#ffffff;--white-warm:#f7f6f3;
+  --saffron-100:#fbf4e2;--saffron-300:#efc66a;--saffron-500:#e3a21a;--saffron-800:#7a5200;
+  --red-700:#b3261e; /* functional only: form errors. Never decoration. */
+}
+
+/* 2. SEMANTIC TOKENS */
+:root{
+  /* colour, 60-30-10: white surfaces 60, ink 30, saffron 10 (rule 31) */
+  --c-bg:var(--white);--c-surface:var(--white-warm);--c-sunken:var(--ink-100);--c-highlight:var(--saffron-100);--c-inverse:var(--ink-900);
+  --c-text:var(--ink-900);--c-text-2:var(--ink-600);--c-text-accent:var(--saffron-800);
+  --c-on-inverse:var(--white);--c-on-inverse-2:rgba(255,255,255,.64);--c-on-inverse-accent:var(--saffron-300);
+  --c-action:var(--ink-900);--c-action-hover:var(--ink-700);--c-on-action:var(--white);
+  --c-accent:var(--saffron-500);--c-accent-hover:var(--saffron-300);--c-on-accent:var(--ink-900);
+  --c-line:var(--ink-200);--c-line-strong:var(--ink-400);--c-line-selected:var(--ink-900);--c-line-inverse:rgba(255,255,255,.16);
+  --c-focus:var(--saffron-800);--c-glass:rgba(140,136,128,.5);
+  --c-warning:var(--saffron-800);--c-error:var(--red-700);--c-success:var(--ink-900); /* success = ink + tick (rule 33) */
+
+  /* type: one family pair, four weights, one scale (rules 23, 27) */
+  --font-display:"Manrope","Inter",Arial,sans-serif;--font-body:"Inter",Arial,sans-serif;
+  --w-light:300;--w-regular:400;--w-medium:500;--w-semibold:600;
+  --t-display:clamp(2.25rem,1.2rem + 4.4vw,4.25rem);  /* 36 -> 68, hero only */
+  --t-h1:clamp(2rem,1.4rem + 2.4vw,3.25rem);           /* 32 -> 52, dark statement */
+  --t-h2:clamp(1.75rem,1.4rem + 1.4vw,2.25rem);        /* 28 -> 36, section titles */
+  --t-h3:1.125rem;  /* 18, panel and card titles */
+  --t-lead:1.125rem;/* 18 light, one line under a title */
+  --t-body:1rem;    /* 16 */
+  --t-small:.875rem;/* 14 */
+  --t-caption:.75rem;/* 12, the smallest text anywhere */
+  --t-overline:.6875rem;/* 11, uppercase labels only */
+  --lh-tight:1.05;--lh-heading:1.15;--lh-body:1.55;
+  --ls-display:-.04em;--ls-heading:-.03em;--ls-title:-.01em;--ls-overline:.22em;--ls-button:.06em;
+
+  /* space: 4px base, nine steps, nothing in between (rule 5, rule 8) */
+  --s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--s-9:6rem;
+  --section:var(--s-8);--section-lg:var(--s-9);
+
+  /* grid: 12 columns, 1280 max (rule 8) */
+  --container:80rem;--gutter:var(--s-4);--grid-gap:var(--s-5);
+
+  /* size: touch targets (WCAG 2.5.8 and the 44px rule) */
+  --h-lg:3.25rem;--h-md:2.75rem;--h-sm:2.25rem;--touch:2.75rem;--bar:4.75rem;
+
+  /* shape and depth */
+  --r-control:.25rem;--r-card:.375rem;--r-sheet:1rem;--r-pill:999px;
+  --shadow-sheet:0 -6px 24px rgba(20,20,20,.08);
+
+  /* motion (rule 38): fast feedback, one easing */
+  --d-fast:120ms;--d-base:200ms;--d-slow:320ms;--ease:cubic-bezier(.2,0,0,1);
+}
+@media (min-width:760px){:root{--gutter:var(--s-5)}}
+@media (min-width:1080px){:root{--gutter:2.5rem}}
+@media (pointer:coarse){:root{--h-sm:var(--touch)}}
+@media (prefers-reduced-motion:reduce){:root{--d-fast:0ms;--d-base:0ms;--d-slow:0ms}html{scroll-behavior:auto}*{animation:none!important}}
+
+/* 3. BASE */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font:var(--w-regular) var(--t-body)/var(--lh-body) var(--font-body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--c-focus);outline-offset:3px}
+.inverse :focus-visible{outline-color:var(--c-on-inverse-accent)}
+h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:var(--w-semibold)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* Type roles: use these, never a one-off size */
+.t-display{font:var(--w-light) var(--t-display)/var(--lh-tight) var(--font-display);letter-spacing:var(--ls-display)}
+.t-display b,.t-h1 b{font-weight:var(--w-semibold)}
+.t-h1{font:var(--w-light) var(--t-h1)/var(--lh-tight) var(--font-display);letter-spacing:var(--ls-display)}
+.t-h2{font:var(--w-semibold) var(--t-h2)/var(--lh-heading) var(--font-display);letter-spacing:var(--ls-heading)}
+.t-h3{font:var(--w-semibold) var(--t-h3)/1.3 var(--font-display);letter-spacing:var(--ls-title)}
+.t-lead{font-size:var(--t-lead);font-weight:var(--w-light);line-height:1.5;color:var(--c-text-2)}
+.t-small{font-size:var(--t-small)}
+.t-caption{font-size:var(--t-caption);color:var(--c-text-2)}
+.t-overline{font-size:var(--t-overline);font-weight:var(--w-medium);letter-spacing:var(--ls-overline);text-transform:uppercase;color:var(--c-text-2)}
+.inverse .t-lead,.inverse .t-caption,.inverse .t-overline{color:var(--c-on-inverse-2)}
+
+/* 4. LAYOUT */
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--grid-gap)}
+.sec{padding:var(--section) 0}
+@media (min-width:1080px){.sec{padding:var(--section-lg) 0}}
+.sec.surface{background:var(--c-surface)}
+.inverse{background:var(--c-inverse);color:var(--c-on-inverse)}
+
+/* 5. COMPONENTS ------------------------------------------------------ */
+
+/* Section header: every section opens the same way (rule 50) */
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s-4) var(--s-5);margin-bottom:var(--s-6)}
+.sh .t-overline{margin:0 0 var(--s-3)}
+.sh .t-lead{margin:var(--s-3) 0 0;max-width:34rem}
+.overline-rule::before{content:"";display:inline-block;width:var(--s-5);height:1px;background:var(--c-accent);vertical-align:middle;margin-right:var(--s-3)}
+
+/* Button: 3 kinds x 3 sizes, nothing else (rule 48) */
+.btn{min-height:var(--h-lg);padding:0 var(--s-6);display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);border:1px solid var(--c-action);border-radius:var(--r-control);background:var(--c-action);color:var(--c-on-action);font-size:var(--t-small);font-weight:var(--w-medium);letter-spacing:var(--ls-button);text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background var(--d-fast) var(--ease),color var(--d-fast) var(--ease),border-color var(--d-fast) var(--ease),transform var(--d-fast) var(--ease)}
+.btn:hover{background:var(--c-action-hover)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{background:var(--c-sunken);border-color:var(--c-sunken);color:var(--c-text-2);cursor:not-allowed;transform:none}
+.btn--accent{background:var(--c-accent);border-color:var(--c-accent);color:var(--c-on-accent)}
+.btn--accent:hover{background:var(--c-accent-hover)}
+.btn--secondary{background:transparent;color:var(--c-text);border-color:var(--c-line-selected)}
+.btn--secondary:hover{background:var(--c-action);color:var(--c-on-action)}
+.inverse .btn--secondary{color:var(--c-on-inverse);border-color:var(--c-line-inverse)}
+.inverse .btn--secondary:hover{background:transparent;border-color:var(--c-on-inverse)}
+.btn--md{min-height:var(--h-md);padding:0 var(--s-5)}
+.btn--sm{min-height:var(--h-sm);padding:0 var(--s-4);font-size:var(--t-caption)}
+.btn--block{width:100%}
+.btn--split{justify-content:space-between;text-transform:none;letter-spacing:0;font-size:var(--t-small)}
+.btn--split b{font-weight:var(--w-semibold)}
+.link{min-height:var(--touch);padding:0;border:0;background:none;cursor:pointer;font-size:var(--t-small);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;color:inherit}
+
+/* Chip: filters and quick picks */
+.chip{min-height:var(--h-sm);padding:0 var(--s-3);border:1px solid var(--c-line);border-radius:var(--r-pill);background:var(--c-bg);color:var(--c-text);cursor:pointer;font-size:var(--t-caption);transition:border-color var(--d-fast) var(--ease)}
+.chip:hover{border-color:var(--c-line-strong)}
+.chip[aria-pressed="true"]{background:var(--c-action);border-color:var(--c-action);color:var(--c-on-action)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+
+/* Segmented: one choice out of 2 to 3 (container, pack size) */
+.seg{display:inline-flex;padding:var(--s-1);border:1px solid var(--c-line-selected);border-radius:var(--r-pill);background:var(--c-bg)}
+.seg button{min-height:var(--h-md);padding:0 var(--s-5);border:0;border-radius:var(--r-pill);background:none;cursor:pointer;font-size:var(--t-small);text-align:center}
+.seg button[aria-pressed="true"]{background:var(--c-action);color:var(--c-on-action)}
+.seg small{display:block;font-size:var(--t-overline);opacity:.75;line-height:1.1}
+.seg--quiet{display:flex;padding:0;border:0;gap:var(--s-1)}
+.seg--quiet button{flex:1;min-height:var(--h-sm);padding:0 var(--s-2);border:1px solid transparent;font-size:var(--t-caption);color:var(--c-text-2)}
+.seg--quiet button:hover{color:var(--c-text)}
+.seg--quiet button[aria-pressed="true"]{background:none;color:var(--c-text);border-color:var(--c-line-selected);font-weight:var(--w-medium)}
+
+/* Option tile: a selectable thing with a picture (jar, size, ingredient) */
+.tile{position:relative;min-width:0;border:1px solid var(--c-line);border-radius:var(--r-card);background:var(--c-bg);cursor:pointer;transition:border-color var(--d-fast) var(--ease),background var(--d-fast) var(--ease)}
+.tile:hover{border-color:var(--c-line-strong)}
+.tile[aria-pressed="true"]{border-color:var(--c-line-selected);box-shadow:inset 0 0 0 1px var(--c-line-selected)}
+.tile[aria-disabled="true"]{opacity:.4;cursor:not-allowed}
+
+/* Card */
+.card{background:var(--c-bg);border:1px solid var(--c-line);border-radius:var(--r-card)}
+.card--pad{padding:var(--s-4)}
+@media (min-width:760px){.card--pad{padding:var(--s-5)}}
+
+/* Stepper (− value +) */
+.stepper{display:flex;align-items:center;gap:var(--s-1)}
+.stepper button{width:var(--h-sm);height:var(--h-sm);border:1px solid var(--c-line);border-radius:var(--r-pill);background:var(--c-bg);cursor:pointer;font-size:var(--t-body);font-weight:var(--w-light);line-height:1}
+.stepper button:hover{border-color:var(--c-line-selected)}
+.stepper button:disabled{opacity:.3;cursor:not-allowed}
+.stepper output{min-width:var(--s-7);text-align:center;font-size:var(--t-caption)}
+
+/* Steps (progress through a task, rule 15 and 56) */
+.steps{display:flex;gap:var(--s-2);list-style:none;margin:0;padding:0;counter-reset:s;overflow-x:auto;scrollbar-width:none}
+.steps li{flex:1 0 auto;display:flex;align-items:center;gap:var(--s-2);padding:var(--s-2) var(--s-3) var(--s-2) var(--s-2);border:1px solid transparent;border-radius:var(--r-pill);font-size:var(--t-small);color:var(--c-text-2);white-space:nowrap}
+.steps li::before{counter-increment:s;content:counter(s);width:var(--s-5);height:var(--s-5);flex:none;display:grid;place-items:center;border:1px solid var(--c-line-strong);border-radius:var(--r-pill);font-size:var(--t-caption)}
+.steps li.now{color:var(--c-text);border-color:var(--c-line-selected);background:var(--c-bg)}
+.steps li.now::before{background:var(--c-action);border-color:var(--c-action);color:var(--c-on-action)}
+.steps li.done{color:var(--c-text)}
+.steps li.done::before{content:"✓";background:var(--c-accent);border-color:var(--c-accent);color:var(--c-on-accent)}
+
+/* Notice and hint (rule 19, rule 22) */
+.hint{margin:0;padding:var(--s-2) var(--s-3);border-left:2px solid var(--c-accent);background:var(--c-highlight);font-size:var(--t-small)}
+.notice{margin:0;padding:var(--s-2) var(--s-3);border-left:2px solid var(--c-warning);background:var(--c-highlight);color:var(--c-warning);font-size:var(--t-small)}
+.notice--error{border-left-color:var(--c-error);color:var(--c-error);background:var(--c-bg)}
+
+/* Badge and meter */
+.badge{display:inline-block;padding:2px var(--s-2);border-radius:var(--r-pill);background:var(--c-accent);color:var(--c-on-accent);font-size:var(--t-caption)}
+.meter{height:3px;border-radius:var(--r-pill);background:var(--c-sunken);overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:var(--c-accent);transition:width var(--d-slow) var(--ease)}
+
+/* Accordion */
+.acc details{border-bottom:1px solid var(--c-line)}
+.acc details:first-child{border-top:1px solid var(--c-line)}
+.acc summary{min-height:3.5rem;display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);list-style:none;cursor:pointer;font-weight:var(--w-medium)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-weight:var(--w-light);font-size:var(--t-h3)}
+.acc details[open] summary::after{content:"–"}
+.acc details p{margin:0 0 var(--s-4);max-width:40rem;color:var(--c-text-2)}
+
+/* Bag bar */
+.bagbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--c-bg);border-top:1px solid var(--c-line);box-shadow:var(--shadow-sheet);transform:translateY(110%);transition:transform var(--d-slow) var(--ease)}
+.bagbar.show{transform:none}
+.bump{animation:bump var(--d-slow) var(--ease)}
+@keyframes bump{40%{transform:scale(1.18)}}
+</style>
+<!-- ds:end -->
+<style>
+/* Sheet layout only; all colour and type come from the DS block. */
+.sheet{display:grid;gap:var(--s-8);padding:var(--s-8) 0}
+.sheet section{display:grid;gap:var(--s-5)}
+.boards{display:grid;gap:var(--s-5)}
+@media (min-width:900px){.boards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.board{background:var(--c-surface);border-radius:var(--r-card);padding:var(--s-6);display:grid;place-items:center;min-height:22rem}
+.board.dark{background:var(--c-inverse)}
+.board svg{width:100%;height:auto;max-height:26rem}
+.spec{font-size:var(--t-caption);color:var(--c-text-2);margin:0}
+table{border-collapse:collapse;width:100%;font-size:var(--t-small)}
+td,th{text-align:left;padding:var(--s-2) var(--s-3);border-bottom:1px solid var(--c-line);vertical-align:top}
+th{font-weight:var(--w-medium)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- The f. mark as a reusable symbol: ring, lowercase f, saffron dot -->
+    <symbol id="mark" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16.75" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M20.6 10.6c-.55-.32-1.2-.48-1.95-.48-2.1 0-3.35 1.4-3.35 3.75V26.2M12.6 16.1h6.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22.6" cy="24.6" r="1.75" fill="#e3a21a"/></symbol>
+    <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#f1eee8" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient>
+    <linearGradient id="gold" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#efc66a"/><stop offset="1" stop-color="#b8892f"/></linearGradient>
+    <pattern id="nuts" width="26" height="22" patternUnits="userSpaceOnUse"><ellipse cx="7" cy="7" rx="6" ry="3.6" fill="#b8763f" transform="rotate(-20 7 7)"/><ellipse cx="19" cy="15" rx="5.5" ry="3.4" fill="#d9b679" transform="rotate(25 19 15)"/><ellipse cx="20" cy="5" rx="3.2" ry="2.2" fill="#5b2a1f"/><ellipse cx="7" cy="17" rx="3" ry="2" fill="#8aa05a"/></pattern>
+  </defs>
+</svg>
+
+<header class="inverse"><div class="wrap" style="padding-top:var(--s-8);padding-bottom:var(--s-8)">
+  <p class="t-overline overline-rule">Fawha · Packaging · v1.0 · proposal</p>
+  <h1 class="t-display">Labels <b>and the box.</b></h1>
+  <p class="t-lead" style="max-width:36rem;margin-top:var(--s-4)">One label system for the 50g cup and the glass jar, and a 6-jar box. Built on the Clean Pantry system: ink, white, saffron; Manrope and Inter; the f. mark. Every printed size and legal line is a placeholder until the client confirms it.</p>
+</div></header>
+
+<main class="wrap sheet">
+
+<section>
+  <div><p class="t-overline overline-rule">1 · 50g cup lid label</p><h2 class="t-h2">Round, 60mm, on the lid.</h2></div>
+  <div class="boards">
+    <div class="board">
+      <svg viewBox="0 0 300 300" role="img" aria-label="Round lid label: f. mark, FAWHA, Energy Mix, 50g">
+        <circle cx="150" cy="150" r="146" fill="#fff" stroke="#e4e1da"/>
+        <circle cx="150" cy="150" r="132" fill="none" stroke="#e3a21a" stroke-width="1"/>
+        <use href="#mark" x="128" y="40" width="44" height="44" color="#141414"/>
+        <text x="150" y="104" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="11" letter-spacing="4">FAWHA</text>
+        <text x="150" y="150" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="600" font-size="30" letter-spacing="-1">Energy Mix</text>
+        <text x="150" y="174" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10.5" fill="#5a5853">Almond · Cashew · Dates · Raisin</text>
+        <line x1="110" y1="194" x2="190" y2="194" stroke="#e4e1da"/>
+        <text x="150" y="222" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="600" font-size="22">50g</text>
+        <text x="150" y="246" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="9" fill="#5a5853">Packed 01·12·26 · Best before 01·03·27</text>
+      </svg>
+    </div>
+    <div class="board">
+      <svg viewBox="0 0 300 300" role="img" aria-label="Single-ingredient lid label: Almond, 50g">
+        <circle cx="150" cy="150" r="146" fill="#fff" stroke="#e4e1da"/>
+        <circle cx="150" cy="150" r="132" fill="none" stroke="#e3a21a" stroke-width="1"/>
+        <use href="#mark" x="128" y="40" width="44" height="44" color="#141414"/>
+        <text x="150" y="104" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="11" letter-spacing="4">FAWHA</text>
+        <text x="150" y="152" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="600" font-size="34" letter-spacing="-1">Almond</text>
+        <text x="150" y="176" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10.5" fill="#5a5853">Whole, natural crunch</text>
+        <line x1="110" y1="194" x2="190" y2="194" stroke="#e4e1da"/>
+        <text x="150" y="222" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="600" font-size="22">50g</text>
+        <text x="150" y="246" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="9" fill="#5a5853">Packed 01·12·26 · Best before 01·03·27</text>
+      </svg>
+    </div>
+  </div>
+  <p class="spec">One template, two contents: a mix shows its name and up to four ingredients; a single shows one line about the ingredient. The thin saffron ring is the only colour. Printed on white matte paper, so it reads through the clear lid of a full cup.</p>
+</section>
+
+<section>
+  <div><p class="t-overline overline-rule">2 · Glass jar label</p><h2 class="t-h2">A front panel that works on all three sizes.</h2></div>
+  <div class="boards">
+    <div class="board">
+      <svg viewBox="0 0 420 300" role="img" aria-label="Flat glass jar label">
+        <rect x="10" y="40" width="400" height="220" rx="4" fill="#fff" stroke="#e4e1da"/>
+        <rect x="10" y="40" width="400" height="6" fill="#141414"/>
+        <use href="#mark" x="190" y="66" width="40" height="40" color="#141414"/>
+        <text x="210" y="124" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="11" letter-spacing="4">FAWHA</text>
+        <text x="210" y="168" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="300" font-size="34" letter-spacing="-1.5">Your <tspan font-weight="600">own mix</tspan></text>
+        <text x="210" y="192" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" fill="#5a5853">Almond 40% · Cashew 20% · Dates 20% · Raisin 20%</text>
+        <line x1="150" y1="210" x2="270" y2="210" stroke="#e3a21a"/>
+        <text x="210" y="236" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="600" font-size="18">500g</text>
+        <text x="30" y="250" font-family="Inter, Arial, sans-serif" font-size="8" fill="#5a5853">Weighed by hand in Dhaka</text>
+        <text x="390" y="250" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="8" fill="#5a5853">Batch FW-0112 · BB 01·03·27</text>
+      </svg>
+    </div>
+    <div class="board">
+      <svg viewBox="0 0 420 340" role="img" aria-label="Glass jars in three sizes with the label">
+        <g transform="translate(30 120)">
+          <rect x="18" y="0" width="64" height="16" rx="3" fill="url(#gold)"/><rect x="6" y="18" width="88" height="150" rx="18" fill="url(#nuts)"/><rect x="6" y="18" width="88" height="150" rx="18" fill="url(#glass)" stroke="#c9c4ba"/>
+          <rect x="10" y="66" width="80" height="62" fill="#fff"/><use href="#mark" x="40" y="72" width="20" height="20" color="#141414"/><text x="50" y="106" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="600" font-size="11">Energy</text><text x="50" y="121" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8">250g</text>
+        </g>
+        <g transform="translate(140 70)">
+          <rect x="22" y="0" width="76" height="18" rx="3" fill="url(#gold)"/><rect x="6" y="20" width="108" height="198" rx="22" fill="url(#nuts)"/><rect x="6" y="20" width="108" height="198" rx="22" fill="url(#glass)" stroke="#c9c4ba"/>
+          <rect x="10" y="88" width="100" height="78" fill="#fff"/><use href="#mark" x="47" y="96" width="26" height="26" color="#141414"/><text x="60" y="140" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="600" font-size="13">Energy</text><text x="60" y="157" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="9">500g</text>
+        </g>
+        <g transform="translate(268 20)">
+          <rect x="26" y="0" width="88" height="20" rx="3" fill="url(#gold)"/><rect x="6" y="22" width="128" height="246" rx="26" fill="url(#nuts)"/><rect x="6" y="22" width="128" height="246" rx="26" fill="url(#glass)" stroke="#c9c4ba"/>
+          <rect x="10" y="112" width="120" height="92" fill="#fff"/><use href="#mark" x="55" y="120" width="30" height="30" color="#141414"/><text x="70" y="170" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="600" font-size="15">Energy</text><text x="70" y="189" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10">1kg</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <p class="spec">White matte label with a 6px ink band at the top. The mix name is set like the hero headline (light + semibold), and the percentages come straight from the builder, so every custom jar prints its own recipe. The size is the only element that changes between 250g, 500g and 1kg. The gold lid stays: it is the one warm accent on the shelf.</p>
+</section>
+
+<section>
+  <div><p class="t-overline overline-rule">3 · The 6-jar box</p><h2 class="t-h2">Ink outside, six cups inside.</h2></div>
+  <div class="boards">
+    <div class="board dark" style="background:#f7f6f3">
+      <svg viewBox="0 0 440 320" role="img" aria-label="Closed 6-jar box, ink lid with the mark">
+        <polygon points="60,120 220,60 380,120 220,180" fill="#2a2a2a"/>
+        <polygon points="60,120 220,180 220,260 60,200" fill="#141414"/>
+        <polygon points="380,120 220,180 220,260 380,200" fill="#1d1d1d"/>
+        <polygon points="60,128 220,188 220,192 60,132" fill="#e3a21a"/>
+        <polygon points="380,128 220,188 220,192 380,132" fill="#c98f14"/>
+        <g transform="matrix(.9 -.34 .9 .34 160 120)"><use href="#mark" x="10" y="-30" width="54" height="54" color="#fff"/></g>
+        <text x="236" y="216" font-family="Inter, Arial, sans-serif" font-size="9" fill="rgba(255,255,255,.7)" transform="skewY(-20.5) translate(0 86)">Six little jars, your picks.</text>
+      </svg>
+    </div>
+    <div class="board">
+      <svg viewBox="0 0 440 320" role="img" aria-label="Open box from above: six cups in a 3 by 2 insert">
+        <rect x="40" y="40" width="360" height="240" rx="6" fill="#141414"/>
+        <rect x="52" y="52" width="336" height="216" rx="3" fill="#f7f6f3"/>
+        <g>
+          <circle cx="112" cy="110" r="42" fill="url(#nuts)"/><circle cx="220" cy="110" r="42" fill="#d9b679"/><circle cx="328" cy="110" r="42" fill="#b8763f"/>
+          <circle cx="112" cy="210" r="42" fill="#8aa05a"/><circle cx="220" cy="210" r="42" fill="url(#nuts)"/><circle cx="328" cy="210" r="42" fill="#e48a2c"/>
+        </g>
+        <g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5">
+          <circle cx="112" cy="110" r="44"/><circle cx="220" cy="110" r="44"/><circle cx="328" cy="110" r="44"/><circle cx="112" cy="210" r="44"/><circle cx="220" cy="210" r="44"/><circle cx="328" cy="210" r="44"/>
+        </g>
+        <g font-family="Inter, Arial, sans-serif" font-size="8" text-anchor="middle" fill="#141414">
+          <text x="112" y="164">Energy</text><text x="220" y="164">Cashew</text><text x="328" y="164">Almond</text>
+          <text x="112" y="264">Pistachio</text><text x="220" y="264">Protein</text><text x="328" y="264">Apricot</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="board" style="min-height:auto">
+    <svg viewBox="0 0 640 200" role="img" aria-label="Inside of the lid: a short message and the contents card">
+      <rect x="20" y="20" width="600" height="160" rx="4" fill="#141414"/>
+      <use href="#mark" x="52" y="52" width="40" height="40" color="#fff"/>
+      <text x="112" y="70" font-family="Manrope, Arial, sans-serif" font-weight="300" font-size="22" fill="#fff" letter-spacing="-.8">Weighed by hand,</text>
+      <text x="112" y="96" font-family="Manrope, Arial, sans-serif" font-weight="600" font-size="22" fill="#fff" letter-spacing="-.8">packed the day you ordered.</text>
+      <text x="112" y="128" font-family="Inter, Arial, sans-serif" font-size="10" fill="rgba(255,255,255,.64)">Inside: your six jars, in the order you built them.</text><text x="112" y="144" font-family="Inter, Arial, sans-serif" font-size="10" fill="rgba(255,255,255,.64)">Reorder this box in two taps at fawha.com</text>
+      <rect x="470" y="44" width="120" height="112" rx="3" fill="#fff"/>
+      <text x="482" y="64" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="8" letter-spacing="2">YOUR BOX</text>
+      <g font-family="Inter, Arial, sans-serif" font-size="8" fill="#5a5853"><text x="482" y="82">1 Energy</text><text x="482" y="96">2 Cashew</text><text x="482" y="110">3 Almond</text><text x="482" y="124">4 Pistachio</text><text x="482" y="138">5 Protein</text><text x="482" y="152">6 Apricot</text></g>
+    </svg>
+  </div>
+  <p class="spec">A rigid box with a lift-off lid, matte ink outside, and a thin saffron line where the lid meets the base. Inside, a 3 × 2 insert holds the six cups upright. The inside of the lid carries a short message and a printed contents card listing the six jars in the order the buyer built them. The card is generated from the order, which also helps the packer check the box.</p>
+</section>
+
+<section>
+  <div><p class="t-overline overline-rule">4 · Print spec (placeholders)</p><h2 class="t-h2">What the printer needs.</h2></div>
+  <table>
+    <tr><th>Item</th><th>Size</th><th>Stock</th><th>Colour</th></tr>
+    <tr><td>Cup lid label</td><td>60mm round <em>(check cup lid)</em></td><td>White matte, food-safe adhesive</td><td>Ink + saffron, 2 spot colours</td></tr>
+    <tr><td>Glass jar label</td><td>Front panel 70 × 50mm (250g) · 90 × 65mm (500g) · 110 × 80mm (1kg) <em>(check jars)</em></td><td>White matte, water-resistant</td><td>Ink + saffron</td></tr>
+    <tr><td>6-jar box</td><td>About 230 × 155 × 60mm for 70mm cups <em>(check cup diameter)</em></td><td>Rigid 2mm board, matte black wrap</td><td>White foil or print for the mark, saffron line</td></tr>
+    <tr><td>Contents card</td><td>A7</td><td>Uncoated 300gsm</td><td>Ink, printed per order</td></tr>
+  </table>
+  <p class="spec">Legal lines Fawha must confirm before printing: BSTI licence number (if required), importer or packer address, allergen statement ("contains tree nuts and peanuts"), net weight, batch number and the best-before rule. The new f. mark still needs client approval.</p>
+</section>
+</main>
+</body>
+</html>
