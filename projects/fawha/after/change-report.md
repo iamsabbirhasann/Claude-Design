@@ -258,3 +258,35 @@ Tested at 1366 × 768, 768 × 1024 and 360 × 780 with no horizontal scroll and 
   - The sizes are quiet pills, and the selected size gets a thin ink outline.
   - **One full-width outline button says exactly what it adds, and for how much:** "Add 250g ৳183". It fills ink on hover, and once the product is in the bag.
   - The "1, 2, 3" helper line was cut, because the button now says it.
+
+### v6 (2026-12-01): checked against "58 rules for beautiful UI design" (Bakusevych, uxdesign.cc), and a real design system
+
+**What the redesign already did:**
+- **Empathy (1–4):** context.md, and a Dhaka buyer on a phone.
+- **Focal point and hierarchy (7, 9):** one hero and one button.
+- **Essentialism (11–16):** 3 steps, smart defaults (250g, Dhaka), and progressive FAQ.
+- **Guidance (18–22):** guide line, steps, the bar's next action.
+- **Colour (29, 30, 34):** contrast checked, one palette, the accent marks the action.
+- **Imagery (36, 40):** real product shots.
+- **Progress (56):** steps and the free-delivery meter.
+
+**What was missing, and the fix:**
+
+| Rule | Gap in v5 | Fix in v6 |
+|---|---|---|
+| 47 One design system, a single source of truth | Tokens existed only as text in `tokens.md`; each page had its own CSS | **`after/fawha-ds.css`**: primitives, semantic tokens, base, layout and components. `build-ds.py` syncs it into every page, and `design-system.html` is the visual reference |
+| 8 Grid system | Every section had its own column ratio (1.15:1, 1:1.1, 1:1.6, 1fr + 22rem) | **A 12-column grid.** Splits are 7 + 5, 8 + 4 and 5 + 7 only, with one gap token |
+| 23, 27 Type hierarchy, limit styles | About 12 ad-hoc sizes (1.75, 2.25, 3.25, 3.5rem…) and 5 letter-spacing values | **Eight type roles** (`.t-display` to `.t-overline`), four weights, five tracking values. Measured: display 68px desktop / 36px mobile, section titles 36 / 28px |
+| 5, 28 Spacing rhythm | Off-scale gaps (1, 2, 6px) and 40 / 72px sections | **A 4px, nine-step scale** (4 to 96). Sections are 64 / 96px |
+| 48, 49 Limit patterns, predictable behaviour | Seven button-like styles (.btn, .gold, .line, .sm, .addbtn, .link, .chip) and three different "pick one" controls | **Button: 3 kinds × 3 sizes**, plus a block and a split (label + price) layout. Selection is exactly three controls: chip, segmented and tile. Measured: every large button 52px, medium 44px, small 36px |
+| Touch target (rule 2 context: phone users) | Category and zone chips were 32px | Chips are 36px, and **44px on touch screens** |
+| 22, 38 Feedback, micro-interactions | Adding to the bag gave no global signal | Buttons press to 0.98; **the bag count bumps** when something is added |
+| 31 60-30-10 | Not stated | Documented: 60 white, 30 ink, 10 saffron |
+| 33 Semantic colour | No error colour (removed with the 3-colour rule) | **One functional error red, for forms only**; success is ink + ✓ |
+| 52 Content guidelines | None | Content rules in `tokens.md` and the DS page: money, weight, button verbs, message tone |
+
+**Deliberately not applied:**
+- **Gamification and variable rewards (53, 57)** do not fit a premium pantry brand.
+- **Video (39)** is too heavy for buyers on 4G.
+- **Personalisation (54)** comes with accounts: saved mixes and reorder (later screens).
+- **Social sharing (58)** waits for real reviews.
