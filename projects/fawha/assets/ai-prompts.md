@@ -13,6 +13,6 @@ Every AI image used for Fawha, with its exact prompt, so a series can be regener
 - **Result:** see below.
 - **Result (2026-12-01):** 928 × 1152 JPEG, Figma node `5:2` in the Fawha file. Review against the brief:
   - **Matches:** a clear glass jar with a gold lid, stone and linen, window light from the left, no text, no floating nuts, a calm and true-to-life look.
-  - **Check:** the jar is a generic mason-jar shape, so it must be compared with Fawha's real glass jar. The mix reads as mixed nuts; the dates and raisins are not clearly visible. The image is slightly flat and dark at the bottom.
-  - **Next prompt fix:** name the real jar shape once known. Add "clearly visible plump dark dates and golden raisins between the nuts" and "bright, airy exposure".
-  - **Download:** the full-resolution link expires 7 days after generation (on 2026-12-08). The image also stays in the Figma file.
+  - **Check:** the jar is a generic mason-jar shape, so it must be compared with Fawha's real glass jar. *(Corrected after viewing the full-resolution file: the almonds, cashews, dates and golden raisins are all clearly visible, and the exposure is bright and airy. The first note came from the 256px thumbnail.)* The lid is a regular mason-jar lid, not a deep gold cap.
+  - **Next prompt fix:** name the real jar shape once known. Keep the prompt as it is; only change the jar and lid description when the real jar is known.
+  - **Saved:** `assets/ai/fawha-ai-01-hero-jar-test.jpg` (928 × 1152, 112KB). It also stays in the Figma file.
