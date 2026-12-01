@@ -129,3 +129,16 @@ The baselines come from the client. Where a number is missing, it is listed unde
 - The free-delivery threshold, minimum and maximum order amounts, and the prepay incentive amount.
 - The real phone and WhatsApp numbers.
 - The goal ranking (A1 is carried until the client answers).
+
+## Decision added 2026-12-01: visual direction after the Dribbble review
+
+**Light editorial with a dark hero** (Sabbir). Close to the "Premium Café" reference: clean editorial grid, products on plain backgrounds, generous white space. The dark section is used only for the hero, Why Fawha and the footer. The full dark cinematic look (the "Nut" shot) was rejected: it needs studio photography Fawha does not have yet, and dark backgrounds make 12 products, the builder and the prices harder to read.
+
+**Principles taken from the references:**
+- The product is the hero, shown in one staged photo with consistent light.
+- A short, strong headline.
+- The trust row sits directly under the hero.
+- A hand holding the 50g cup, to show its size.
+- Every product photo is shot in one consistent style.
+
+**Not taken:** a brown or green palette (it would add a fourth colour), pouch packaging, and AI-looking imagery.
