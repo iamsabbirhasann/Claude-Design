@@ -1,0 +1,18 @@
+# AI image prompts: Fawha
+
+Every AI image used for Fawha, with its exact prompt, so a series can be regenerated in the same style. The rules come from `../photo-brief.md`: match the real product, use daylight from the left, linen or stone, and no flying nuts.
+
+## 01 · Hero glass jar (test, 2026-12-01)
+
+- **Tool:** Figma `generate_image`, model `gemini-3.1-flash-lite-image` (the cheapest), placed in the Fawha Figma file.
+- **Size requested:** 1024 × 1280 (4:5 portrait).
+- **Prompt:**
+
+> Product photograph, natural and realistic. A clear glass jar with a gold metal screw lid, about 500 grams, filled to the top with a mix of whole almonds, cashews, dark soft dates and golden raisins. No label on the jar. The lid is off, resting beside the jar. A few almonds and cashews are scattered in front. The jar stands on a light, warm grey matte stone slab, with a soft off-white linen cloth behind it. Soft diffused daylight from a window on the left, with a gentle natural shadow to the right. Neutral warm white background. True-to-life colours, fresh food, shallow depth of field, shot at eye level with a 50mm lens. No text, no logos, no hands, no flying or floating nuts, no dark or moody lighting, no plants, no green.
+
+- **Result:** see below.
+- **Result (2026-12-01):** 928 × 1152 JPEG, Figma node `5:2` in the Fawha file. Review against the brief:
+  - **Matches:** a clear glass jar with a gold lid, stone and linen, window light from the left, no text, no floating nuts, a calm and true-to-life look.
+  - **Check:** the jar is a generic mason-jar shape, so it must be compared with Fawha's real glass jar. The mix reads as mixed nuts; the dates and raisins are not clearly visible. The image is slightly flat and dark at the bottom.
+  - **Next prompt fix:** name the real jar shape once known. Add "clearly visible plump dark dates and golden raisins between the nuts" and "bright, airy exposure".
+  - **Download:** the full-resolution link expires 7 days after generation (on 2026-12-08). The image also stays in the Figma file.
