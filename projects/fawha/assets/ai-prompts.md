@@ -16,3 +16,15 @@ Every AI image used for Fawha, with its exact prompt, so a series can be regener
   - **Check:** the jar is a generic mason-jar shape, so it must be compared with Fawha's real glass jar. *(Corrected after viewing the full-resolution file: the almonds, cashews, dates and golden raisins are all clearly visible, and the exposure is bright and airy. The first note came from the 256px thumbnail.)* The lid is a regular mason-jar lid, not a deep gold cap.
   - **Next prompt fix:** name the real jar shape once known. Keep the prompt as it is; only change the jar and lid description when the real jar is known.
   - **Saved:** `assets/ai/fawha-ai-01-hero-jar-test.jpg` (928 × 1152, 112KB). It also stays in the Figma file.
+
+## 02 · Six-cup box with seal strips (2026-12-01)
+
+- **Tool:** Figma `generate_image`, `gemini-3.1-flash-lite-image`, node `7:2`. Saved as `assets/ai/fawha-ai-02-six-cup-box.jpg` (1152 × 928).
+- **Prompt:** six small clear round plastic canisters (50g) with white lids in an open matte black box (2 × 3); a different snack in each; a round white lid sticker with a small black circle logo, and a narrow white seal strip down the side with one thin golden-yellow line; off-white linen on light stone; daylight from the left; seen from 45° above; no ribbons, plants, flying nuts or dark light.
+- **Result:** very close to the brief, and the contents match the menu. **Issue:** the logo is an AI stand-in (a "C"), not the f. mark. **Used in:** the home hero.
+
+## 03 · Glass jar with over-the-lid tag label (2026-12-01)
+
+- **Tool:** same model, node `7:3`. Saved as `assets/ai/fawha-ai-03-glass-jar-label.jpg` (928 × 1152).
+- **Prompt:** a straight-sided 500g glass jar with a gold lid, full of almonds, cashews, dates and raisins; a tall narrow white tag label over the lid and down the front, with a small black circle logo and a thin golden-yellow line, minimal type with no readable words; stone and linen; daylight from the left; eye level.
+- **Result:** the format reads well. **Issues:** the AI printed unreadable fake text on the label, and the logo is an "O". On home, the fake text is covered with real type (Energy · 500g) by a CSS overlay. **Used in:** Why Fawha. **Before launch:** composite the real label in Figma.
