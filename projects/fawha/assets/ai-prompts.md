@@ -28,3 +28,10 @@ Every AI image used for Fawha, with its exact prompt, so a series can be regener
 - **Tool:** same model, node `7:3`. Saved as `assets/ai/fawha-ai-03-glass-jar-label.jpg` (928 × 1152).
 - **Prompt:** a straight-sided 500g glass jar with a gold lid, full of almonds, cashews, dates and raisins; a tall narrow white tag label over the lid and down the front, with a small black circle logo and a thin golden-yellow line, minimal type with no readable words; stone and linen; daylight from the left; eye level.
 - **Result:** the format reads well. **Issues:** the AI printed unreadable fake text on the label, and the logo is an "O". On home, the fake text is covered with real type (Energy · 500g) by a CSS overlay. **Used in:** Why Fawha. **Before launch:** composite the real label in Figma.
+
+## Composites in Figma (2026-12-01)
+
+- **`8:2` "Fawha · 6-cup box · real mark":** a copy of 02 with the real f. mark placed over each of the six AI stand-in logos. It reads clean at full size.
+- **`8:33` "Fawha · glass jar · real label":** a copy of 03 with the real mark, FAWHA, "Energy", the ingredient line and 500g placed over the AI logo and the fake text. **Known flaw:** the cover panels are a flat tone, while the real label is shaded by the window light, so the patches show up close. **Clean fix:** regenerate 03 with a *blank* tag label, then place the label artwork as a layer with a gradient (or with Multiply blending).
+- Originals 02 (`7:2`) and 03 (`7:3`) are kept untouched beside them.
+- **To use on the site:** export `8:2` and `8:33` from Figma as JPG at 1× and save them to `assets/ai/`. Home still uses 02 with the stand-in logos, and 03 with the CSS overlay.
