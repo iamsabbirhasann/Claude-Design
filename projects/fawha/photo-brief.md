@@ -57,12 +57,21 @@ Shots 1, 2 and 6 are essential for launch. 3, 4 and 5 make the site feel premium
 ## What we will not use
 
 - Stock photos of nuts, or of people smiling at food.
-- AI-generated product images: the buyer has to receive what they saw.
+- AI images that show something Fawha does not sell: other packaging, other ingredients, or a fuller or glossier product than the real one.
 - Dark, moody or cinematic setups (this direction was decided against on 2026-12-01).
 - Packaging other than Fawha's real cups, box and glass jars.
 
-## Open questions for the client
+## Decisions (Sabbir, 2026-12-01)
 
-1. Who shoots: an in-house team or a hired photographer, and what is the budget?
-2. Is the jar label with the f. mark approved, so it can appear in the shots?
-3. Is there a real box design for the 6-jar box yet, or does it need designing first?
+1. **Images are made with AI, at no cost**, not by a photographer.
+2. The **jar labels and the 6-jar box** are designed in `after/packaging.html` (proposal v1). The AI images show this packaging, so the label and box design have to be approved before generating.
+
+## Rules for AI images
+
+The buyer pays cash at the door. If the box they receive looks worse than the picture, the order comes back, and failed orders are already 7%. So:
+
+- **Match the real product.** The same 12 ingredients, the real cup and jar shapes, the real label. Fawha checks every image against a real jar before it goes live.
+- **Product cards and builder tiles keep real photos.** The cut-outs from the current site, or phone photos (shot 6, at no cost). AI is for the hero, lifestyle and social images only.
+- **Keep the fixed rules above:** daylight from the left, linen or stone, no flying nuts, no dark setup.
+- **Write every prompt down** in `assets/ai-prompts.md`, so a series can be regenerated in the same style.
+- **The free route, honestly:** AI tools with a free tier have daily limits and may change their terms. Claude Code in this session cannot draw photorealistic images by itself. The routes it can use are the Figma connector's image tool and a Gemini key on Sabbir's own account (through the `design` skill). Whether either one stays free depends on that account.
